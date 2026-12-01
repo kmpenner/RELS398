@@ -425,7 +425,7 @@ Remote schema downloads ensure you test against official releases. This keeps yo
 
 How does a computer know which schema belongs to an XML document? In TEI P5, we associate schemas using **processing notes**. We place them at the very top of the file, before `<TEI>`.
 
-A standard TEI document begins with `<?xml-model?>` declarations:
+A TEI file that carries a schema association begins with `<?xml-model?>` declarations. Here is `witness.xml`, the manuscript record, with both tiers:
 
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
@@ -441,9 +441,11 @@ Notice that we include two separate `<?xml-model?>` lines:
 
 When VS Code or automated validators open your document, they read these lines. They automatically apply both validation tiers.
 
+**The association must match the file.** `schemas/msdesc.rng` describes a manuscript record. `docs/edition.xml` is not one: it contains `<front>`, `<back>`, `<standOff>`, `<editorialDecl>`, `<w>`, and `<linkGrp>`, none of which that schema defines. If you paste these lines into your edition, VS Code's Problems panel fills with errors on valid TEI. Keep the association on `witness.xml`; the edition is checked by well-formedness (`xmllint --noout`) and by the viewer's **QA** panel.
+
 **Vocabulary.** *Processing Note* — A special XML declaration (`<?...?>`) providing instructions to software processing the document. *xml-model* — The standard W3C processing instruction that associates an XML file with its schema.
 
-**Takeaway:** The xml-model processing instruction links both Relax NG and Schematron schemas directly inside the XML document header.
+**Takeaway:** The xml-model processing instruction links Relax NG and Schematron schemas into the document header — but only attach a schema to a file that schema actually describes.
 
 ---
 

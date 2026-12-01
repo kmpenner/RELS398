@@ -370,7 +370,7 @@ QUESTIONS = [
           ('Well-formed files can only be read by Google Chrome; valid files can only be read by Mozilla Firefox.',
            'Incorrect. Both properties are vendor-neutral standards evaluated by standard XML parsers.'),
       ],
-      note='Validate transcription_ai.xml against msdesc.rng in VS Code, ensuring all tags follow the TEI grammar to achieve 0 errors.'),
+      note='Every file must be well-formed; only witness.xml is schema-validated against msdesc.rng. The edition and annotation files use TEI elements that manuscript schema does not define, so a schema error there is a false alarm, not a markup fault.'),
 
     Q('Diagnosing Common AI Structural Errors',
       'How should an editor correct an AI-generated TEI block that places running text directly inside a &lt;div&gt; without a paragraph wrapper?',

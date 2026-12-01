@@ -44,9 +44,10 @@ Never write all three stages at once. The integrity of your grade depends on the
 1. Query the AI model under strict negative prompt constraints.
 2. Conduct the 3-way side-by-side diff in `LINGUISTIC_AUDIT.md`.
 3. Synthesize the final validated TEI XML (`transcription_linguistic.xml`).
-4. Validate schema before committing:
+4. Validate before committing — well-formedness for everything, the manuscript schema only for your witness record:
    ```bash
-   xmllint --noout --relaxng schemas/msdesc.rng submissions/Module_NN/*.xml
+   find . -name '*.xml' -not -path '*/.*' -exec xmllint --noout {} +
+   xmllint --noout --relaxng schemas/msdesc.rng submissions/Module_02_Cataloguing/witness.xml
    ```
 5. Commit and tag submission:
    ```bash
@@ -63,9 +64,11 @@ Never write all three stages at once. The integrity of your grade depends on the
 If your push triggers a **red failure mark** on GitHub:
 1. Navigate to the **Actions** tab on your GitHub repository.
 2. Click on the failed workflow run named `TEI XML Validation Gate`.
-3. Click `Schema Validation (xmllint)` to view the terminal log.
-4. Locate the line with `validates fails` or `error :`.
-   * *Example:* `transcription.xml:42: element choice: Relax-NG validity error : Expecting element orig, got origg`
+3. Click `Schema Validation (xmllint)` to view the terminal log. Read which step failed:
+   * **Step 1** — a file is not well formed (an unclosed tag, a stray `&`, a typo in an attribute). Every `.xml` file is checked here, including `edition.xml`.
+   * **Step 2** — a witness record (`witness*.xml`) does not conform to `schemas/msdesc.rng`. `edition.xml` and the annotation files are deliberately not schema-checked: that manuscript schema does not define `<front>`, `<back>`, `<standOff>`, `<editorialDecl>`, `<w>`, or `<linkGrp>`.
+4. Locate the line with `error :` or `fails to validate`.
+   * *Example:* `submissions/Module_02_Cataloguing/witness.xml:45: element choice: Relax-NG validity error : Expecting element orig, got origg`
 5. Open that exact line in VS Code, correct the typo, and push:
    ```bash
    git add .

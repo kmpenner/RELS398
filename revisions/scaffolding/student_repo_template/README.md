@@ -22,11 +22,11 @@ Every analytical week follows the **Three-Step Comparative Cycle**:
 
 ```text
 ├── .github/workflows/
-│   ├── tei_validate.yml         # Automated GitHub Actions XML validation on every push
+│   ├── tei_validate.yml         # On every push: well-formedness for all .xml; Relax NG for witness records
 │   └── pages.yml                # Automated deployment of site/ to GitHub Pages
 ├── schemas/
 │   ├── edition.odd              # Progressive TEI ODD customization (updated weekly from Week 5)
-│   └── msdesc.rng               # Compiled RELAX NG schema for TEI P5 validation
+│   └── msdesc.rng               # RELAX NG schema for witness records (msDesc); not for edition.xml
 ├── site/                        # Live GitHub Pages static web edition (CETEIcean + OpenSeadragon)
 │   ├── index.html               # 3-pane viewer (Facsimile + Diplomatic/Regularized + Translation)
 │   ├── edition.css              # Display + CSS Paged Media (@media print) styles
@@ -73,9 +73,11 @@ Then open `http://127.0.0.1:8799/` in your browser. Every push to `main` automat
    * `git commit -m "Step 1 (manual): 20-word ground truth table"`
    * `git commit -m "Step 2 (deterministic): SpaCy parse results"`
    * `git commit -m "Step 3 (ai): three-way diff and merged xml"`
-2. **Pre-Push Validation:** Validate your XML locally using `xmllint` before pushing:
+2. **Pre-Push Validation:** Check every file for well-formedness, then validate your witness record against the manuscript schema:
    ```bash
-   xmllint --noout --relaxng schemas/msdesc.rng submissions/Module_NN_*/transcription_*.xml
+   find . -name '*.xml' -not -path '*/.*' -exec xmllint --noout {} +
+   xmllint --noout --relaxng schemas/msdesc.rng submissions/Module_02_Cataloguing/witness.xml
    ```
-3. **GitHub Actions Green Badge:** Every push triggers automated validation in the **Actions** tab. If your push displays a red cross, click into the logs to see the exact line where your XML violates the schema, fix it, and push again.
+   `edition.xml` and the annotation files (`<w>`, `<linkGrp>`, `<standOff>`, `<front>`, `<back>`, `<editorialDecl>`) are intentionally **not** run through `msdesc.rng`: that schema describes manuscripts, and it does not define those elements.
+3. **GitHub Actions Green Badge:** Every push triggers the `TEI XML Validation Gate`. Step 1 requires every `.xml` file to be well formed. Step 2 additionally validates your witness record (`witness*.xml`) against `msdesc.rng`. A red cross points at the exact file and line in the log; fix that file and push again.
 4. **Final Weekly Submission:** Create a GitHub Release or Pull Request named `v-module-NN` by Friday at 11:00 PM.

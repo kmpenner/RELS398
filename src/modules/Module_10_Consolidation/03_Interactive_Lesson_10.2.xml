@@ -7,9 +7,9 @@
 <table class="table table-bordered my-3">
 <thead>
 <tr>
-<th>Quality Assurance Gate</th>
-<th>Primary Instrument</th>
-<th>What It Verifies</th>
+<th scope="col">Quality Assurance Gate</th>
+<th scope="col">Primary Instrument</th>
+<th scope="col">What It Verifies</th>
 </tr>
 </thead>
 <tbody>
@@ -134,9 +134,9 @@
 <table class="table table-bordered my-3">
 <thead>
 <tr>
-<th>Validation Tier</th>
-<th>Standard Technology</th>
-<th>Core Question Answered</th>
+<th scope="col">Validation Tier</th>
+<th scope="col">Standard Technology</th>
+<th scope="col">Core Question Answered</th>
 </tr>
 </thead>
 <tbody>
@@ -579,9 +579,9 @@
 <table class="table table-bordered my-3">
 <thead>
 <tr>
-<th>Editorial Rule</th>
-<th>Schematron Assertion</th>
-<th>What It Prevents</th>
+<th scope="col">Editorial Rule</th>
+<th scope="col">Schematron Assertion</th>
+<th scope="col">What It Prevents</th>
 </tr>
 </thead>
 <tbody>
@@ -958,7 +958,7 @@ jobs:
   <question type="description"><name><text>16 Content: Associating Documents and Schemas: `&lt;?xml-model?&gt;`</text></name><questiontext format="html"><text><![CDATA[
 <h3>Associating Documents and Schemas: `<?xml-model?>`</h3>
 <p>How does a computer know which schema belongs to an XML document? In TEI P5, we associate schemas using <strong>processing notes</strong>. We place them at the very top of the file, before <code>&lt;TEI&gt;</code>.</p>
-<p>A standard TEI document begins with <code>&lt;?xml-model?&gt;</code> declarations:</p>
+<p>A TEI file that carries a schema association begins with <code>&lt;?xml-model?&gt;</code> declarations. Here is <code>witness.xml</code>, the manuscript record, with both tiers:</p>
 <pre><code class="language-xml">&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?&gt;
 &lt;?xml-model href=&quot;schemas/msdesc.rng&quot; type=&quot;application/xml&quot; schematypens=&quot;http://relaxng.org/ns/structure/1.0&quot;?&gt;
 &lt;?xml-model href=&quot;schemas/rules.sch&quot; type=&quot;application/xml&quot; schematypens=&quot;http://purl.oclc.org/dsdl/schematron&quot;?&gt;
@@ -970,8 +970,9 @@ jobs:
 <li>The second line links the Schematron rule file (<code>.sch</code>).</li>
 </ul>
 <p>When VS Code or automated validators open your document, they read these lines. They automatically apply both validation tiers.</p>
+<p><strong>The association must match the file.</strong> <code>schemas/msdesc.rng</code> describes a manuscript record. <code>docs/edition.xml</code> is not one: it contains <code>&lt;front&gt;</code>, <code>&lt;back&gt;</code>, <code>&lt;standOff&gt;</code>, <code>&lt;editorialDecl&gt;</code>, <code>&lt;w&gt;</code>, and <code>&lt;linkGrp&gt;</code>, none of which that schema defines. If you paste these lines into your edition, VS Code's Problems panel fills with errors on valid TEI. Keep the association on <code>witness.xml</code>; the edition is checked by well-formedness (<code>xmllint --noout</code>) and by the viewer's <strong>QA</strong> panel.</p>
 <p><strong>Vocabulary.</strong> <em>Processing Note</em> — A special XML declaration (<code>&lt;?...?&gt;</code>) providing instructions to software processing the document. <em>xml-model</em> — The standard W3C processing instruction that associates an XML file with its schema.</p>
-<p><strong>Takeaway:</strong> The xml-model processing instruction links both Relax NG and Schematron schemas directly inside the XML document header.</p>
+<p><strong>Takeaway:</strong> The xml-model processing instruction links Relax NG and Schematron schemas into the document header — but only attach a schema to a file that schema actually describes.</p>
 <hr />
 ]]></text></questiontext><generalfeedback format="html"><text /></generalfeedback><penalty>0</penalty><hidden>0</hidden></question>
 <question type="multichoice">
@@ -1082,9 +1083,9 @@ jobs:
 <table class="table table-bordered my-3">
 <thead>
 <tr>
-<th>Protection Setting</th>
-<th>What It Enforces</th>
-<th>Scholarly Benefit</th>
+<th scope="col">Protection Setting</th>
+<th scope="col">What It Enforces</th>
+<th scope="col">Scholarly Benefit</th>
 </tr>
 </thead>
 <tbody>
@@ -1341,9 +1342,9 @@ jobs:
 <table class="table table-bordered my-3">
 <thead>
 <tr>
-<th>Header Component</th>
-<th>What to Verify</th>
-<th>Common Error to Flag</th>
+<th scope="col">Header Component</th>
+<th scope="col">What to Verify</th>
+<th scope="col">Common Error to Flag</th>
 </tr>
 </thead>
 <tbody>
@@ -1543,9 +1544,9 @@ jobs:
 <table class="table table-bordered my-3">
 <thead>
 <tr>
-<th>Annotation Layer</th>
-<th>Inspection Checklist</th>
-<th>Concrete Example</th>
+<th scope="col">Annotation Layer</th>
+<th scope="col">Inspection Checklist</th>
+<th scope="col">Concrete Example</th>
 </tr>
 </thead>
 <tbody>

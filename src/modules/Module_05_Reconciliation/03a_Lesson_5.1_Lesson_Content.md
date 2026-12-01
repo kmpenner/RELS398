@@ -522,23 +522,23 @@ Scanning for and fixing raw ampersands is the first diagnostic step in validatin
 
 Once syntax errors like bare ampersands are resolved, your file is *well-formed*. But in TEI scholarly editing, well-formedness is only the first hurdle: your document must also be *valid* against the project schema.
 
-In this course, we validate against our vendored RELAX NG schema: `labs/msdesc.rng`. This schema defines what elements can exist, in what order, and what attributes they may carry.
-
-Open `transcription_ai.xml` in VS Code with the Scholarly XML / Red Hat XML extension enabled. At the top of your XML file, ensure the model included the schema association processing instruction, or link it directly:
+In this course, the vendored RELAX NG schema `labs/msdesc.rng` describes a **manuscript record**: the `witness.xml` catalogue you built in Module 2. It defines which elements a manuscript description may contain, in what order, and with which attributes. Attach it to that file and to no other:
 
 `<?xml-model href="labs/msdesc.rng" type="application/xml" schematypens="http://relaxng.org/ns/structure/1.0"?>`
 
-Alternatively, you can test the file from the VS Code Terminal using the native command-line tool `xmllint`:
+Your transcription and annotation files are a different case. From this week onward they carry elements the manuscript schema does not define — `<w>`, `<linkGrp>`, `<spanGrp>`, and later `<standOff>`, `<front>`, `<back>`, `<editorialDecl>` — so running `msdesc.rng` over them reports errors on perfectly valid TEI. Do **not** attach that schema to `transcription_ai.xml`; if an earlier step added the processing instruction, delete the line.
+
+What you check instead is well-formedness, from the VS Code Terminal:
 
 ```bash
-xmllint --noout --relaxng labs/msdesc.rng transcription_ai.xml
+xmllint --noout transcription_ai.xml
 ```
 
-If the terminal reports `transcription_ai.xml validates`, your file satisfies the grammatical standards of the course. If errors appear, check the line numbers reported in the Problems panel.
+Silence means the file is well-formed: every tag opens and closes, every attribute is quoted, every ampersand is escaped. Semantic and structural problems in the edition itself are caught by the viewer's **QA** panel (duplicate ids, dangling pointers, unsourced notes, credit), and by the workflow you will build in Module 10.
 
-**Vocabulary.** *Schema validation* — The automated process of checking an XML document against a formal grammar (such as RELAX NG) to ensure structural conformity.
+**Vocabulary.** *Well-formedness* — the document obeys XML syntax. *Schema validity* — the document also obeys a formal grammar such as RELAX NG. Valid implies well-formed; well-formed does not imply valid.
 
-**Takeaway:** Validate transcription_ai.xml against msdesc.rng in VS Code, ensuring all tags follow the TEI grammar to achieve 0 errors.
+**Takeaway:** Every file must be well-formed; only `witness.xml` is schema-validated against `msdesc.rng`. Know which of the two checks a red badge is reporting before you "fix" valid markup.
 
 ---
 

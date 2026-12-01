@@ -20,29 +20,61 @@ jobs:
           sudo apt-get update -qq
           sudo apt-get install -y -qq libxml2-utils
 
-      - name: Step 1 - Check XML Well-Formedness
+      - name: Step 1 - Check XML well-formedness (every .xml file)
+        shell: bash
         run: |
           echo "Checking XML well-formedness across all .xml files..."
-          find . -name "*.xml" -not -path "*/.*" | while read -r xmlfile; do
-            echo "Checking: $xmlfile"
-            xmllint --noout "$xmlfile" || exit 1
-          done
-          echo "All XML files are well-formed."
+          checked=0
+          failed=0
+          while IFS= read -r xmlfile; do
+            checked=$((checked + 1))
+            if xmllint --noout "$xmlfile"; then
+              echo "well-formed: $xmlfile"
+            else
+              echo "::error file=$xmlfile::not well-formed XML"
+              failed=$((failed + 1))
+            fi
+          done < <(find . -name '*.xml' -not -path '*/.*' -not -path '*/node_modules/*' | sort)
+          echo "Checked $checked file(s); $failed not well-formed."
+          [ "$failed" -eq 0 ]
 
-      - name: Step 2 - Validate TEI Against msdesc.rng Schema
+      - name: Step 2 - Validate witness records against msdesc.rng
+        shell: bash
         run: |
           if [ -f schemas/msdesc.rng ]; then
             SCHEMA="schemas/msdesc.rng"
           elif [ -f msdesc.rng ]; then
             SCHEMA="msdesc.rng"
           else
-            echo "::warning ::msdesc.rng schema not found at root or schemas/; skipping schema validation."
+            echo "::warning ::msdesc.rng not found at schemas/ or the repository root; Relax NG validation skipped."
             exit 0
           fi
-          
-          echo "Validating TEI XML files against $SCHEMA..."
-          find . -name "*.xml" -not -path "*/.*" -not -name "msdesc.rng" | while read -r xmlfile; do
-            echo "Validating: $xmlfile"
-            xmllint --noout --relaxng "$SCHEMA" "$xmlfile" || exit 1
-          done
-          echo "All TEI XML files conform strictly to RELAX NG schema."
+
+          echo "Schema: $SCHEMA"
+          echo "Scope: witness records (witness*.xml, *msdesc*.xml, catalogue*.xml)."
+          echo "The manuscript-description schema does not define <front>, <back>, <standOff>,"
+          echo "<editorialDecl>, <w>, or <linkGrp>, so edition and annotation files are gated"
+          echo "on well-formedness in Step 1 instead."
+
+          checked=0
+          failed=0
+          while IFS= read -r xmlfile; do
+            base=$(basename "$xmlfile" | tr '[:upper:]' '[:lower:]')
+            case "$base" in
+              witness*.xml|*msdesc*.xml|catalogue*.xml)
+                checked=$((checked + 1))
+                if xmllint --noout --relaxng "$SCHEMA" "$xmlfile"; then
+                  echo "valid: $xmlfile"
+                else
+                  echo "::error file=$xmlfile::does not conform to $SCHEMA"
+                  failed=$((failed + 1))
+                fi
+                ;;
+              *)
+                echo "skipped (not a witness record): $xmlfile"
+                ;;
+            esac
+          done < <(find . -name '*.xml' -not -path '*/.*' -not -path '*/node_modules/*' | sort)
+
+          echo "Schema-validated $checked witness record(s); $failed failure(s)."
+          [ "$failed" -eq 0 ]

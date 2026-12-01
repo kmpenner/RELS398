@@ -1412,15 +1412,15 @@
   <question type="description"><name><text>26 Content: Schema Validation Against msdesc.rng</text></name><questiontext format="html"><text><![CDATA[
 <h3>Schema Validation Against msdesc.rng</h3>
 <p>Once syntax errors like bare ampersands are resolved, your file is <em>well-formed</em>. But in TEI scholarly editing, well-formedness is only the first hurdle: your document must also be <em>valid</em> against the project schema.</p>
-<p>In this course, we validate against our vendored RELAX NG schema: <code>labs/msdesc.rng</code>. This schema defines what elements can exist, in what order, and what attributes they may carry.</p>
-<p>Open <code>transcription_ai.xml</code> in VS Code with the Scholarly XML / Red Hat XML extension enabled. At the top of your XML file, ensure the model included the schema association processing instruction, or link it directly:</p>
+<p>In this course, the vendored RELAX NG schema <code>labs/msdesc.rng</code> describes a <strong>manuscript record</strong>: the <code>witness.xml</code> catalogue you built in Module 2. It defines which elements a manuscript description may contain, in what order, and with which attributes. Attach it to that file and to no other:</p>
 <p><code>&lt;?xml-model href="labs/msdesc.rng" type="application/xml" schematypens="http://relaxng.org/ns/structure/1.0"?&gt;</code></p>
-<p>Alternatively, you can test the file from the VS Code Terminal using the native command-line tool <code>xmllint</code>:</p>
-<pre><code class="language-bash">xmllint --noout --relaxng labs/msdesc.rng transcription_ai.xml
+<p>Your transcription and annotation files are a different case. From this week onward they carry elements the manuscript schema does not define — <code>&lt;w&gt;</code>, <code>&lt;linkGrp&gt;</code>, <code>&lt;spanGrp&gt;</code>, and later <code>&lt;standOff&gt;</code>, <code>&lt;front&gt;</code>, <code>&lt;back&gt;</code>, <code>&lt;editorialDecl&gt;</code> — so running <code>msdesc.rng</code> over them reports errors on perfectly valid TEI. Do <strong>not</strong> attach that schema to <code>transcription_ai.xml</code>; if an earlier step added the processing instruction, delete the line.</p>
+<p>What you check instead is well-formedness, from the VS Code Terminal:</p>
+<pre><code class="language-bash">xmllint --noout transcription_ai.xml
 </code></pre>
-<p>If the terminal reports <code>transcription_ai.xml validates</code>, your file satisfies the grammatical standards of the course. If errors appear, check the line numbers reported in the Problems panel.</p>
-<p><strong>Vocabulary.</strong> <em>Schema validation</em> — The automated process of checking an XML document against a formal grammar (such as RELAX NG) to ensure structural conformity.</p>
-<p><strong>Takeaway:</strong> Validate transcription_ai.xml against msdesc.rng in VS Code, ensuring all tags follow the TEI grammar to achieve 0 errors.</p>
+<p>Silence means the file is well-formed: every tag opens and closes, every attribute is quoted, every ampersand is escaped. Semantic and structural problems in the edition itself are caught by the viewer's <strong>QA</strong> panel (duplicate ids, dangling pointers, unsourced notes, credit), and by the workflow you will build in Module 10.</p>
+<p><strong>Vocabulary.</strong> <em>Well-formedness</em> — the document obeys XML syntax. <em>Schema validity</em> — the document also obeys a formal grammar such as RELAX NG. Valid implies well-formed; well-formed does not imply valid.</p>
+<p><strong>Takeaway:</strong> Every file must be well-formed; only <code>witness.xml</code> is schema-validated against <code>msdesc.rng</code>. Know which of the two checks a red badge is reporting before you "fix" valid markup.</p>
 <hr />
 ]]></text></questiontext><generalfeedback format="html"><text /></generalfeedback><penalty>0</penalty><hidden>0</hidden></question>
 <question type="multichoice">
@@ -1431,7 +1431,7 @@
       <text>&lt;p&gt;What is the difference between an XML file being 'well-formed' and being 'valid' against msdesc.rng?&lt;/p&gt;</text>
     </questiontext>
     <generalfeedback format="html">
-      <text>&lt;p&gt;Validate transcription_ai.xml against msdesc.rng in VS Code, ensuring all tags follow the TEI grammar to achieve 0 errors.&lt;/p&gt;</text>
+      <text>&lt;p&gt;Every file must be well-formed; only witness.xml is schema-validated against msdesc.rng. The edition and annotation files use TEI elements that manuscript schema does not define, so a schema error there is a false alarm, not a markup fault.&lt;/p&gt;</text>
     </generalfeedback>
     <defaultgrade>1.0000000</defaultgrade>
     <penalty>0.3333333</penalty>

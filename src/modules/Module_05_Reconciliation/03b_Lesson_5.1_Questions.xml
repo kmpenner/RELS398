@@ -1095,7 +1095,7 @@
       <text><![CDATA[<p>What is the difference between an XML file being 'well-formed' and being 'valid' against msdesc.rng?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
-      <text><![CDATA[<p>Validate transcription_ai.xml against msdesc.rng in VS Code, ensuring all tags follow the TEI grammar to achieve 0 errors.</p>]]></text>
+      <text><![CDATA[<p>Every file must be well-formed; only witness.xml is schema-validated against msdesc.rng. The edition and annotation files use TEI elements that manuscript schema does not define, so a schema error there is a false alarm, not a markup fault.</p>]]></text>
     </generalfeedback>
     <defaultgrade>1.0000000</defaultgrade>
     <penalty>0.3333333</penalty>
