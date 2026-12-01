@@ -11,13 +11,13 @@
     <div class="header-box">
         <div class="header-title">
             <h2>RELS 398.10 / ENGL 398.10 &middot; Digital Methods for Historical Documents</h2>
-            <h1>Instructor Teaching Plan: Meeting #34 (Lesson 13.1 &mdash; Publication III: Editorial Principles, &lt;front&gt;/&lt;back&gt;, &amp; Print-to-PDF Codex)</h1>
+            <h1>Instructor Teaching Plan: Meeting #34 (Lesson 13.1 &mdash; Publication III: Editorial Principles, &lt;back&gt;/&lt;listBibl&gt;, &amp; Print-to-PDF Codex)</h1>
             <div class="meta-badges">
                 <span class="badge">Date: Tuesday, December 1, 2026</span>
                 <span class="badge">Time: 8:30 &ndash; 9:20 AM (50 mins)</span>
                 <span class="badge">Room: MULH 3032</span>
                 <span class="badge">Context: Week 13 (Publication Studio) &middot; Meeting 1 of 3</span>
-                <span class="badge">Milestone: &lt;front&gt;, &lt;editorialDecl&gt;, &lt;back&gt;&lt;listBibl&gt;, &amp; Print PDF Live</span>
+                <span class="badge">Resumes Lesson 12.3 at the missing &lt;back&gt;</span>
             </div>
         </div>
     </div>
@@ -25,25 +25,26 @@
     <div class="context-banner">
         <div>
             <strong>PEDAGOGICAL ENTRY STATE AUDIT:</strong><br>
-            From Week 12, Ace Long (she/her) has a live 3-pane static edition on GitHub Pages for Louis XVI's 31 December 1791 address to the Assembl&eacute;e Nationale (<code>BL Zweig MS 169</code>) featuring parallel image zones, Diplomatic/Regularized/Interlinear reading views, aligned English translation, and 3 stand-off commentary notes. Absent students (Andromeda Julian, Olyvia Kingston) work from the same viewer shell on GitHub Pages.
+            Lesson 12.3 ended with three <code>&lt;standOff&gt;&lt;note&gt;</code> elements in <code>docs/edition.xml</code> &mdash; one philological, one historical, one palaeographical &mdash; each carrying a <code>&lt;quote&gt;</code> from the witness and a <code>&lt;bibl&gt;</code> naming its source, each <code>@target</code> resolving to a word in the body. The class did not reach <code>&lt;back&gt;</code>: there is no <code>&lt;listBibl&gt;</code> in the file, so a <code>&lt;bibl&gt;</code> is still text inside a note rather than a citation with a record behind it. Any student who wrote <code>corresp="#bibl_&hellip;"</code> on Friday now sees <strong>QA (1 err)</strong> on their live site: pointer integrity, <code>1 dangling # reference(s) found &mdash; bibl@corresp=#bibl_&hellip;</code> (behaviour verified against the viewer, 2026-11-30). Ace Long's three-pane edition is otherwise live on GitHub Pages.
         </div>
         <div>
             <strong>OPERATIONAL TARGET &amp; CORE DIRECTIVE:</strong><br>
-            Populate TEI <code>&lt;front&gt;&lt;div type="introduction"&gt;</code>, machine-readable <code>&lt;editorialDecl&gt;</code>, <code>&lt;licence&gt;</code> / <code>&lt;respStmt&gt;</code> AI/human attribution, and <code>&lt;back&gt;&lt;listBibl&gt;</code> inside <code>docs/edition.xml</code>; verify both the interactive <strong>About</strong> drawer and Print-to-PDF codex layout (<code>#printFront</code> + <code>#printAppendix</code> via <code>@media print</code>); and validate clean output in the browser <strong>QA</strong> panel.
+            Close the gap first: open <code>&lt;back&gt;&lt;div type="bibliography"&gt;&lt;head&gt;Sources&lt;/head&gt;&lt;listBibl&gt;</code> inside <code>&lt;text&gt;</code>, immediately after <code>&lt;/body&gt;</code>; add at least two <code>&lt;bibl xml:id="bibl_&lt;author&gt;_&lt;year&gt;"&gt;</code> records; repoint the three Friday notes with <code>&lt;bibl corresp="#&hellip;"&gt;</code> so the QA badge returns to zero. Only then encode <code>&lt;front&gt;&lt;div type="introduction"&gt;</code> and the three <code>&lt;editorialDecl&gt;</code> policies, and export <code>docs/edition_print.pdf</code>.
         </div>
     </div>
 
     <div class="requirement-callout">
-        <h3>THE PROVENANCE DIRECTIVE: DECLARE RULES FOR READERS AND CITATION</h3>
-        <p>A public web edition earns scholarly citation only when its introduction, normalization criteria, sources, and licensing are explicit. Because <code>viewer.js</code> renders <code>&lt;front&gt;</code> and <code>&lt;back&gt;&lt;listBibl&gt;</code> automatically in the <strong>About</strong> drawer and the <code>@media print</code> codex stylesheet, authoring your TEI apparatus once serves web readers and print PDF simultaneously.</p>
+        <h3>THE PROVENANCE DIRECTIVE: A POINTER IS A PROMISE</h3>
+        <p>Every <code>@target</code>, <code>@corresp</code>, and <code>@facs</code> value names an <code>xml:id</code> that must exist in the file. Friday's notes made citation promises; <code>&lt;back&gt;&lt;listBibl&gt;</code> is where those promises are kept. Because <code>viewer.js</code> renders <code>&lt;back&gt;</code> in both the <strong>About</strong> drawer and the <code>@media print</code> appendix, one record serves a web reader and a printed codex at once &mdash; the reason we do not paste a full citation into every note.</p>
     </div>
 
     <div class="caution-callout">
         <h3>INVIOLABLE PEDAGOGICAL BOUNDARIES</h3>
-        <p><strong>1. Documentary single-witness honesty:</strong> Explain your exact witness shelfmark, folio bounds, and editorial rules without inventing stemmata for unique single-witness holdings.<br>
-        <strong>2. Explicit orthographic rules:</strong> State concrete transformation policies (e.g., long-s / <em>xbre</em> / accent normalization vs. diplomatic line breaks).<br>
-        <strong>3. Attribution &amp; AI credit:</strong> Declare a <code>&lt;respStmt&gt;</code> entry with explicit <code>xml:id</code> targets matching every <code>@resp</code> attribute (checked by the viewer <code>model_credit</code> QA rule).<br>
-        <strong>4. Multi-output parity:</strong> Confirm 0 errors in VS Code's XML <strong>Problems</strong> panel before generating <code>edition_print.pdf</code> via Print / PDF.</p>
+        <p><strong>1. Documentary single-witness honesty:</strong> no stemmata; describe the actual shelfmark, folio bounds, and editorial rules.<br>
+        <strong>2. Explicit orthographic rules:</strong> state concrete transformation policies (long-s, <em>xbre</em>, accent restoration) rather than adjectives.<br>
+        <strong>3. Attribution &amp; AI credit:</strong> every <code>@resp</code> target must resolve to a <code>&lt;respStmt&gt;</code> entry; undeclared LLM work is an error, not a warning to ignore.<br>
+        <strong>4. No invented sources:</strong> each <code>&lt;bibl&gt;</code> is a record the student actually consulted &mdash; one entry per source, semantic <code>xml:id</code>, and no bare URL or Wikipedia standing alone as the citation.<br>
+        <strong>5. Multi-output parity:</strong> confirm 0 errors in VS Code's XML <strong>Problems</strong> panel before generating <code>edition_print.pdf</code>.</p>
     </div>
 
     <h3 class="section-header">50-Minute Classroom Execution Schedule</h3>
@@ -59,59 +60,68 @@
         </thead>
         <tbody>
             <tr>
-                <td class="time-col">8:30 &ndash; 8:35<br>(5 mins)</td>
-                <td class="activity-col">Phase 1: Framing<br>From Live Demo to Citable Edition<br><em>Slides 1&ndash;3.</em></td>
+                <td class="time-col">8:30 &ndash; 8:38<br>(8 mins)</td>
+                <td class="activity-col">Phase 1: Resume<br>Where Friday stopped &amp; the dangling badge<br><em>Slides 2&ndash;4.</em></td>
                 <td class="desc-col">
-                    Frame Week 13's Capstone Studio (no 3-step homework cycle). Explain why web publication came first in Week 12 and how Week 13 completes provenance, comparative platform literacy, peer review, and archival preservation.<br>
-                    Preview how <code>&lt;front&gt;</code>, <code>&lt;editorialDecl&gt;</code>, <code>&lt;back&gt;</code>, and <code>@media print</code> transform the student repository into both site and print codex.
+                    Ask students to open their live site and read their own QA badge aloud: <code>QA (0)</code> or <code>QA (1 err)</code>. Both cases end at the same ten lines of TEI.<br>
+                    Show where <code>&lt;back&gt;</code> goes &mdash; inside <code>&lt;text&gt;</code>, after <code>&lt;/body&gt;</code>, with <code>&lt;standOff&gt;</code> staying outside &mdash; then run the slide 4 checkpoint: a <code>&lt;bibl corresp="#bibl_wicken_2099"&gt;</code> with no matching <code>xml:id</code> produces <em>Pointer integrity: ERROR &mdash; 1 dangling # reference(s)</em>.
                 </td>
-                <td class="target-col">Week 13 studio roadmap clear</td>
+                <td class="target-col">Badge read; <code>&lt;back&gt;</code> placement clear</td>
             </tr>
             <tr>
-                <td class="time-col">8:35 &ndash; 8:46<br>(11 mins)</td>
-                <td class="activity-col">Phase 2: Live Demo<br>Wiring &lt;front&gt;, &lt;editorialDecl&gt;, &lt;back&gt;, &amp; Print CSS<br><em>Slides 4&ndash;7. Checkpoint at Slide 5.</em></td>
+                <td class="time-col">8:38 &ndash; 8:45<br>(7 mins)</td>
+                <td class="activity-col">Phase 2: The Lift<br>One <code>&lt;bibl&gt;</code>, two jobs; what belongs<br><em>Slides 5&ndash;6.</em></td>
                 <td class="desc-col">
-                    Demonstrate <code>student_repo_template/site/data/edition.xml</code> in the browser: click <strong>About</strong> to inspect the rendered Editorial Introduction (<code>&lt;front&gt;</code>), witness card, and Bibliography (<code>&lt;back&gt;&lt;listBibl&gt;</code>), then trigger <strong>Print / PDF</strong> to inspect print preview.<br>
-                    Run Slide 5 checkpoint: inspect how an undeclared <code>@resp="#ai"</code> or missing <code>&lt;respStmt&gt;</code> triggers the viewer's <strong>QA</strong> <code>model_credit</code> warning.
+                    Contrast the short citation in the note with the full record in <code>&lt;back&gt;</code>; name <code>@corresp</code> as the hinge. One record, many pointers, one place to correct a mistake.<br>
+                    Then fix the three source types and the identifier convention <code>bibl_&lt;author&gt;_&lt;year&gt;</code>. Warn against invented entries, bare URLs, and Wikipedia as the sole record.
                 </td>
-                <td class="target-col">Apparatus &amp; print preview demonstrated</td>
+                <td class="target-col">Citation model &amp; entry rules settled</td>
             </tr>
             <tr>
-                <td class="time-col">8:46 &ndash; 8:57<br>(11 mins)</td>
-                <td class="activity-col">Phase 3: Lab A<br>Author &lt;front&gt;, &lt;editorialDecl&gt;, &amp; &lt;back&gt;&lt;listBibl&gt;<br><em>Slide 8 up.</em></td>
+                <td class="time-col">8:45 &ndash; 8:57<br>(12 mins)</td>
+                <td class="activity-col">Phase 3: The Rest of the Apparatus<br><code>&lt;front&gt;</code>, <code>&lt;editorialDecl&gt;</code>, credit checkpoint, print preview<br><em>Slides 7&ndash;9.</em></td>
                 <td class="desc-col">
-                    Ace authors a concise historical context &amp; editorial introduction in <code>&lt;front&gt;&lt;div type="introduction"&gt;</code>, populates <code>&lt;correction&gt;</code>, <code>&lt;normalization&gt;</code>, and <code>&lt;interpretation&gt;</code> in <code>&lt;editorialDecl&gt;</code>, and adds at least two verified sources in <code>&lt;back&gt;&lt;listBibl&gt;</code>.<br>
-                    Verify every <code>@corresp</code> in stand-off notes points cleanly to a declared <code>&lt;bibl xml:id="..."&gt;</code>.
+                    Compress the material students already read: the <code>&lt;front&gt;</code> introduction before <code>&lt;body&gt;</code>, and <code>&lt;correction&gt;</code>, <code>&lt;normalization&gt;</code>, <code>&lt;interpretation&gt;</code> inside <code>&lt;editorialDecl&gt;</code> &mdash; falsifiable rules, not adjectives.<br>
+                    Run the <code>@resp</code> checkpoint (slide 8), then show the print preview on slide 9 and name the three zones to check: front preface, parallel text, appendix.
                 </td>
-                <td class="target-col">TEI header, preface, &amp; bibliography encoded</td>
+                <td class="target-col">Apparatus rules &amp; print preview demonstrated</td>
             </tr>
             <tr>
-                <td class="time-col">8:57 &ndash; 9:12<br>(15 mins)</td>
-                <td class="activity-col">Phase 4: Lab B<br>AI Attribution, Print PDF Codex, &amp; Push<br><em>Slides 9&ndash;11. Checkpoint at Slide 11 at 9:10.</em></td>
+                <td class="time-col">8:57 &ndash; 9:10<br>(13 mins)</td>
+                <td class="activity-col">Phase 4: Lab A<br><code>&lt;back&gt;</code> first, then <code>&lt;front&gt;</code>/<code>&lt;editorialDecl&gt;</code><br><em>Slide 10 up.</em></td>
                 <td class="desc-col">
-                    Set CC BY 4.0 <code>&lt;licence&gt;</code> and explicit <code>&lt;respStmt&gt;</code> credits for human &amp; LLM stages; draft repository <code>README.md</code> landing summary; confirm 0 errors in VS Code's XML <strong>Problems</strong> panel.<br>
-                    Click <strong>Print / PDF</strong> in Chrome, switch to Regularized or Diplomatic reading mode, save <code>edition_print.pdf</code> (verifying <code>#printFront</code>, parallel reading text, and <code>#printAppendix</code> notes/bibliography), commit, and push to GitHub.
+                    Deliberate order: (1) close <code>&lt;/body&gt;</code>, open <code>&lt;back&gt;</code>, add the <code>div</code>, <code>listBibl</code>, and two <code>&lt;bibl xml:id="bibl_&hellip;"&gt;</code> records; save, refresh, watch the dangling error clear. (2) Repoint all three Friday notes with <code>corresp</code>. (3) Only if time remains, write the <code>&lt;front&gt;</code> introduction and the three <code>&lt;editorialDecl&gt;</code> paragraphs.<br>
+                    Circulate on identifiers and pointers, not prose.
                 </td>
-                <td class="target-col"><code>edition_print.pdf</code> saved; live About/Print updated</td>
+                <td class="target-col">Bibliography standing; every <code>corresp</code> resolves</td>
             </tr>
             <tr>
-                <td class="time-col">9:12 &ndash; 9:20<br>(8 mins)</td>
-                <td class="activity-col">Phase 5: Synthesis<br>Cohort Audit &amp; Wednesday Preview<br><em>Slides 12&ndash;13.</em></td>
+                <td class="time-col">9:10 &ndash; 9:15<br>(5 mins)</td>
+                <td class="activity-col">Phase 5: Lab B<br>Licence, AI credit, README, print PDF<br><em>Slides 11–12.</em></td>
                 <td class="desc-col">
-                    Verify live <strong>About</strong> drawer and QA attribution pill on Ace's updated GitHub Pages URL.<br>
-                    Preview Lesson 13.2: <em>&ldquo;Tomorrow we inspect our static viewer alongside THREAD3, TEI Publisher, EVT 3, and EditionCrafter, clear every QA warning, and run structured peer review across classmates' live sites.&rdquo;</em>
+                    CC BY 4.0 inside <code>&lt;publicationStmt&gt;&lt;availability&gt;&lt;licence&gt;</code>; <code>&lt;respStmt&gt;</code> for <code>#editor</code> and any <code>#ai</code> used; README with the live URL, choices, limitations, and AI protocol.<br>
+                    Export <code>docs/edition_print.pdf</code> and push. If anyone's <strong>Actions</strong> tab is red on <code>edition.xml</code>, point them to the replacement <code>tei_validate.yml</code> at the end of this Moodle section rather than letting them "fix" valid markup. If the clock runs out, the PDF is the step that can finish tonight.
                 </td>
-                <td class="target-col">Provenance live; Wed peer review prepped</td>
+                <td class="target-col">Rights, credit, README, PDF, push</td>
+            </tr>
+            <tr>
+                <td class="time-col">9:15 &ndash; 9:20<br>(5 mins)</td>
+                <td class="activity-col">Phase 6: Verification &amp; Preview<br>Cohort sources, live checkpoint, Wednesday<br><em>Slides 13&ndash;16.</em></td>
+                <td class="desc-col">
+                    Verify on the published site, not localhost: About drawer (creators, introduction, witness, policies, bibliography), QA badge clean, PDF opens with the introduction and closes with notes and bibliography, README links live.<br>
+                    Name each student's three concrete entries (slide 13), then preview Wednesday: architecture comparison, full QA sweep, structured 5-point peer review of live editions.
+                </td>
+                <td class="target-col">Green badge live; Wednesday prepped</td>
             </tr>
         </tbody>
     </table>
 
     <div class="card">
-        <h4>Cohort Differentiated Checkpoints</h4>
+        <h4>Cohort Differentiated Bibliography Targets</h4>
         <ul>
-            <li><strong>Ace Long (she/her &mdash; 1791 Louis XVI Address, <code>BL Zweig MS 169</code>):</strong> Document British Library Stefan Zweig Collection provenance in <code>&lt;front&gt;</code>, explicit 18th-century French regularization rules (accent restoration, <em>xbre</em> &rarr; <em>d&eacute;cembre</em>, <em>MM.</em> &rarr; <em>Messieurs</em>) in <code>&lt;editorialDecl&gt;</code>, and Legislative Assembly archival/reference entries in <code>&lt;listBibl&gt;</code>.</li>
-            <li><strong>Andromeda Julian (1752 Treaty Proclamation):</strong> State Nova Scotia Archives <code>RG 1 vol. 430 no. 2</code> provenance, long-s (&#x17F; &rarr; s) and hyphenated line-break rules, plus Mi'kmaq treaty historiography references (Wicken; Nova Scotia Archives holdings).</li>
-            <li><strong>Olyvia Kingston (1967 Maud Lewis Letter):</strong> Document Art Gallery of Nova Scotia provenance (<code>Lot 291-11</code>), orthographic normalization without altering vernacular syntax, and Maud Lewis biographical references.</li>
+            <li><strong>Ace Long (she/her &mdash; 1791 Louis XVI Address, <code>BL Zweig MS 169</code>):</strong> British Library Stefan Zweig Collection shelfmark; <em>Dictionnaire de l'Acad&eacute;mie fran&ccedil;aise</em>, 4e &eacute;d. (1762) for the accent and abbreviation rules; one modern study of 1791 that she has actually read. Suggested ids: <code>bibl_bl_zweig_169</code>, <code>bibl_acad_1762</code>.</li>
+            <li><strong>Andromeda Julian (1752 Treaty Proclamation):</strong> Nova Scotia Archives <code>RG 1 vol. 430 no. 2</code>; Wicken, <em>Mi'kmaq Treaties on Trial</em> (University of Toronto Press, 2002); <em>R v Marshall</em>, [1999] 3 S.C.R. 456. Suggested ids: <code>bibl_nsa_rg1_430</code>, <code>bibl_wicken_2002</code>.</li>
+            <li><strong>Olyvia Kingston (1967 Maud Lewis Letter):</strong> Art Gallery of Nova Scotia lot record <code>Lot 291-11</code>; the reference work she actually used for her lexical notes; one Maud Lewis source she has actually read. Suggested id: <code>bibl_agns_291_11</code>.</li>
         </ul>
     </div>
 
