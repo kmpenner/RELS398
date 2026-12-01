@@ -1,4 +1,8 @@
 <!DOCTYPE html>
+<!-- Edition viewer v1 (2026-12-01). THREAD3 is the canonical home; RELS 398 copies this file in with scripts/sync_viewer.sh.
+     Originally from RELS 398 docs/index.html (commit 4e7a752), 2026-11-27.
+     THREAD3 change: base URLs come from document.baseURI, not window.location.href, so the page also runs in a srcdoc preview. 
+     Licence: MIT (see THREAD3 LICENSE); (c) 2026 Ken Penner. -->
 <html lang="en">
 <head>
   <meta charset="utf-8">
@@ -1176,7 +1180,7 @@ tei-s.s-sel { background: var(--sent-bg); }
 
   const state = {
     docs: { source: null, translation: null, alignment: null, commentary: null },
-    baseUrl: new URL("./", window.location.href).href,
+    baseUrl: new URL("./", document.baseURI).href,
     imageSrc: null,
     imageType: "image", // "image" | "iiif-info"
     zones: [],          // { id, ulx, uly, lrx, lry }
@@ -2394,7 +2398,7 @@ tei-s.s-sel { background: var(--sent-bg); }
       return;
     }
     try {
-      state.baseUrl = new URL(mainUrl, window.location.href).href;
+      state.baseUrl = new URL(mainUrl, document.baseURI).href;
       state.docs.source = parseXml(await loadTextUrl(state.baseUrl), mainUrl);
       if (cfg.translation) state.docs.translation = parseXml(await loadTextUrl(cfg.translation), cfg.translation);
       if (cfg.alignment) state.docs.alignment = parseXml(await loadTextUrl(cfg.alignment), cfg.alignment);
