@@ -11,13 +11,13 @@
     <div class="header-box">
         <div class="header-title">
             <h2>RELS 398.10 / ENGL 398.10 &middot; Digital Methods for Historical Documents</h2>
-            <h1>Instructor Teaching Plan: Meeting #35 (Lesson 13.2 &mdash; Comparing Publication Architectures, QA Sweep, &amp; Peer Review)</h1>
+            <h1>Instructor Teaching Plan: Meeting #35 (Lesson 13.2 &mdash; Finishing the Apparatus Carried from 13.1, &amp; QA Sweep)</h1>
             <div class="meta-badges">
                 <span class="badge">Date: Wednesday, December 2, 2026</span>
                 <span class="badge">Time: 10:30 &ndash; 11:20 AM (50 mins)</span>
                 <span class="badge">Room: MULH 3032</span>
                 <span class="badge">Context: Week 13 (Publication Studio) &middot; Meeting 2 of 3</span>
-                <span class="badge">Milestone: Comparative Platform Literacy, QA (0 Errors), &amp; Peer Review Report</span>
+                <span class="badge">Milestone: &lt;back&gt; Bibliography, Front Matter, Licence, README, Print PDF, &amp; QA (0 Errors)</span>
             </div>
         </div>
     </div>
@@ -25,24 +25,24 @@
     <div class="context-banner">
         <div>
             <strong>PEDAGOGICAL ENTRY STATE AUDIT:</strong><br>
-            In Lesson 13.1, students encoded their <code>&lt;front&gt;</code> editorial introduction, <code>&lt;editorialDecl&gt;</code>, <code>&lt;licence&gt;</code>, and <code>&lt;back&gt;&lt;listBibl&gt;</code>, generated print PDFs via <code>@media print</code>, and pushed updated sites to GitHub Pages. Today connects classroom craftsmanship to wider Digital Humanities publication ecosystems and runs our automated QA gate + structured peer review.
+            Revised 2026-12-01. Lesson 13.1 reached only its stand-off notes: Ace (the only student present) finished her three <code>&lt;note&gt;</code>s with <code>&lt;quote&gt;</code> and a short <code>&lt;bibl&gt;</code>. Nothing else in 13.1 was done: the <code>&lt;back&gt;&lt;listBibl&gt;</code>, <code>&lt;front&gt;</code>, <code>&lt;editorialDecl&gt;</code>, <code>&lt;respStmt&gt;</code>, licence, README and print PDF. Interactive Lesson 13.1 was also blocked by an angle-bracket escaping bug (since fixed), so she has not done its prep.
         </div>
         <div>
             <strong>OPERATIONAL TARGET &amp; CORE DIRECTIVE:</strong><br>
-            Compare four publication architectures on projector (our minimal-computing static viewer, <code>THREAD3</code>, TEI Publisher 10/11 + ODD, and EVT 3 / EditionCrafter); run the viewer's built-in 5-point <strong>QA</strong> drawer on students' own live sites to reach <strong>0 errors / 0 warnings</strong>; verify <code>.wpop</code> dictionary lookup; and complete a structured peer-review audit of another cohort witness.
+            Finish 13.1's apparatus in one studio class (13.1 slides carried in as Slides 3&ndash;15), then run the viewer's 5-point <strong>QA</strong> drawer on the live site to reach <strong>0 errors / 0 warnings</strong>. Bumped from the original 13.2: the TEI Publisher, ODD and EVT 3 / EditionCrafter demos (reduced to one overview slide; deep-dive slides hidden) and the structured peer review (no peer present; slides hidden).
         </div>
     </div>
 
     <div class="requirement-callout">
-        <h3>THE SUSTAINABILITY DIRECTIVE: ARCHITECTURE MATCHES PROJECT REALITY</h3>
-        <p>No single DH publication framework fits every team. Server-backed platforms (eXist-db / TEI Publisher) power large multi-work repositories with faceted search when dedicated devops exist; Angular/React SPAs (EVT 3, EditionCrafter) impose rigid folder or build assumptions; zero-build static CETEIcean + OpenSeadragon keeps classroom single-witness editions completely readable, forkable, and server-free for decades.</p>
+        <h3>THE CARRY-OVER DIRECTIVE: FINISH THE APPARATUS BEFORE RELEASE DAY</h3>
+        <p>Friday is release day: checksums are computed after the last edit, so every piece of apparatus must exist by the end of today. Order matters: build <code>&lt;back&gt;</code> first, because Tuesday's notes already point at it; then the front matter and credits; then the licence, README and PDF; then QA.</p>
     </div>
 
     <div class="caution-callout">
         <h3>INVIOLABLE PEDAGOGICAL BOUNDARIES</h3>
-        <p><strong>1. Evidence-based platform comparison:</strong> Evaluate platforms by concrete engineering trade-offs (backend tax, single <code>&lt;choice&gt;</code> master support, learning curve), not vendor hype (Grallert <em>Companion</em> 2025, Ch. 5; Meneses <em>NTMRS 11</em>, Ch. 8).<br>
-        <strong>2. Clear all QA checks before peer handoff:</strong> Fix duplicate IDs, dangling <code>#</code> pointers, unlinked sentences, unsourced notes without <code>&lt;quote&gt;</code>, and missing <code>@resp</code> credits.<br>
-        <strong>3. Constructive, reproducible peer critique:</strong> Every peer-review finding must name an exact observation, URL/pane, and actionable TEI/CSS fix (<em>Early Modern Digital Review</em> rubric).</p>
+        <p><strong>1. Every pointer has a target:</strong> each <code>&lt;bibl corresp="#&hellip;"&gt;</code> in a note must resolve to a <code>&lt;bibl xml:id&gt;</code> in <code>&lt;back&gt;</code>.<br>
+        <strong>2. Cite, do not describe:</strong> a bibliography entry marks its parts (<code>&lt;title&gt;</code>, <code>&lt;idno&gt;</code>, <code>&lt;ref target&gt;</code>); no invented entries and no bare URLs.<br>
+        <strong>3. Credit every tool:</strong> every <code>@resp</code> points at a <code>&lt;respStmt&gt;</code> declared in the header.</p>
     </div>
 
     <h3 class="section-header">50-Minute Classroom Execution Schedule</h3>
@@ -58,48 +58,52 @@
         </thead>
         <tbody>
             <tr>
-                <td class="time-col">10:30 &ndash; 10:35<br>(5 mins)</td>
-                <td class="activity-col">Phase 1: Framing<br>Four Paths to Publishing TEI on the Web<br><em>Slides 1&ndash;3.</em></td>
+                <td class="time-col">10:30 &ndash; 10:33<br>(3 mins)</td>
+                <td class="activity-col">Phase 1: Framing<br>Four Paths to Publishing TEI (overview only)<br><em>Slides 1&ndash;2.</em></td>
                 <td class="desc-col">
-                    Orient students to the wider TEI publishing landscape they will meet beyond StFX: static CETEIcean shells, bespoke research apps like Ken Penner's <code>THREAD3</code>, institutional XML databases like TEI Publisher 10/11 (eXist-db + ODD Processing Model + Jinks), and IIIF viewers like EVT 3 / EditionCrafter.
+                    One slide naming the four architectures (static viewer, THREAD3, TEI Publisher, EVT 3 / EditionCrafter) and what each needs. TEI Publisher and EVT are links to explore, not demos. Deep-dive slides hidden.
                 </td>
-                <td class="target-col">4-platform mental map established</td>
+                <td class="target-col">Landscape named; today's plan clear</td>
             </tr>
             <tr>
-                <td class="time-col">10:35 &ndash; 10:47<br>(12 mins)</td>
-                <td class="activity-col">Phase 2: Live Comparative Demo<br>THREAD3, TEI Publisher, EVT 3, &amp; Our Static Viewer<br><em>Slides 4&ndash;7. Checkpoint at Slide 5.</em></td>
+                <td class="time-col">10:33 &ndash; 10:45<br>(12 mins)</td>
+                <td class="activity-col">Phase 2: &lt;back&gt; Bibliography (from 13.1)<br>Badge, ten lines, two jobs, what belongs, the demo edition's example<br><em>Slides 3&ndash;8. Checkpoint at Slide 5.</em></td>
                 <td class="desc-col">
-                    Live demo on projector: show <code>THREAD3</code> static publication (comparing its <code>.wpop</code> dictionary popover, Interlinear reading grid, <code>&lt;front&gt;</code>/<code>&lt;back&gt;</code> handling, and automated <code>checks.js</code> gate now built into RELS 398's viewer) alongside TEI Publisher's ODD Processing Model and EVT 3 / EditionCrafter file layouts.<br>
-                    Slide 5 checkpoint: ask students why Docker/eXist-db breaks sustainability for a 1-semester course repo, and why EditionCrafter's split <code>tc</code>/<code>tcn</code>/<code>tl</code> files conflict with inline <code>&lt;choice&gt;</code> encoding.
+                    Read the QA badge; build <code>&lt;back&gt;&lt;div type="bibliography"&gt;&lt;listBibl&gt;</code>; the short <code>&lt;bibl corresp&gt;</code> in a note versus the full record in <code>&lt;back&gt;</code>. Slide 8 shows the pattern in Ken's on-screen demo edition (<code>labs/Ace/thread3_walkthrough/assembled_edition.tei.xml</code>, not Ace's file): a short <code>&lt;bibl corresp="#bib_arch_parl_36"&gt;</code> in the note and the structured entry in <code>&lt;back&gt;</code>; the demo's R1 and R2 still only describe the manuscript.
                 </td>
-                <td class="target-col">Architectural trade-offs &amp; ODD concept clear</td>
+                <td class="target-col">Citation model understood</td>
             </tr>
             <tr>
-                <td class="time-col">10:47 &ndash; 10:58<br>(11 mins)</td>
-                <td class="activity-col">Phase 3: Lab A<br>Automated QA Sweep &amp; Popover Testing<br><em>Slide 8 up.</em></td>
+                <td class="time-col">10:45 &ndash; 10:53<br>(8 mins)</td>
+                <td class="activity-col">Phase 3: Lab A<br>Build &lt;back&gt;, Repoint Notes<br><em>Slide 9.</em></td>
                 <td class="desc-col">
-                    Students open their live <code>github.io</code> edition and click the <strong>QA</strong> button in the toolbar to inspect all 5 automated checks (<code>dup_ids</code>, <code>dangling</code>, <code>align_coverage</code>, <code>com_checks</code>, <code>model_credit</code>).<br>
-                    Resolve any warnings (adding missing <code>&lt;quote&gt;</code>, <code>&lt;bibl&gt;</code>, or <code>&lt;respStmt&gt;</code> links), verify <strong>Interlinear</strong> view, click French/English words to test live TLFi/Wiktionary <code>.wpop</code> links, commit, and push.
+                    Close <code>&lt;/body&gt;</code>, open <code>&lt;back&gt;</code>, add the archival record and one study with <code>xml:id</code>s, repoint all three notes' <code>corresp</code>, save, refresh, watch any dangling error clear.
                 </td>
-                <td class="target-col">QA pill clean; <code>.wpop</code> &amp; Interlinear verified</td>
+                <td class="target-col">Green badge; two real entries</td>
             </tr>
             <tr>
-                <td class="time-col">10:58 &ndash; 11:12<br>(14 mins)</td>
-                <td class="activity-col">Phase 4: Lab B<br>Structured Peer Review (5-Point EMDR Rubric)<br><em>Slides 9&ndash;11. Checkpoint at Slide 11 at 11:10.</em></td>
+                <td class="time-col">10:53 &ndash; 11:06<br>(13 mins)</td>
+                <td class="activity-col">Phase 4: Lab B<br>Front Matter, Credit, Licence, README<br><em>Slides 10&ndash;13. Checkpoint at Slide 11.</em></td>
                 <td class="desc-col">
-                    Test a partner's live URL (or the 1760 LaHave Treaty sample + classmate repo snapshot) against our 5-point rubric: (1) Image &amp; <code>@facs</code> zone accuracy; (2) Diplomatic/Regularized/Interlinear fidelity; (3) Translation sync &amp; popover links; (4) Source-backed notes &amp; <code>&lt;editorialDecl&gt;</code>; (5) Accessibility, print preview, &amp; zero console errors.<br>
-                    Record structured feedback in <code>PEER_REVIEW.md</code> or a GitHub Issue.
+                    <code>&lt;front&gt;&lt;div type="introduction"&gt;</code> and the <code>&lt;editorialDecl&gt;</code> paragraphs; the undeclared <code>@resp</code> checkpoint; <code>&lt;respStmt&gt;</code> for #editor and #ai; paste the exact licence block (Slide 13) into <code>&lt;publicationStmt&gt;</code> after <code>&lt;date&gt;</code>; README; commit and push.
                 </td>
-                <td class="target-col">Completed 5-point <code>PEER_REVIEW.md</code> log</td>
+                <td class="target-col">Header complete; README live</td>
             </tr>
             <tr>
-                <td class="time-col">11:12 &ndash; 11:20<br>(8 mins)</td>
-                <td class="activity-col">Phase 5: Synthesis<br>Triage Top Fixes &amp; Preview Final Class<br><em>Slides 12&ndash;13.</em></td>
+                <td class="time-col">11:06 &ndash; 11:10<br>(4 mins)</td>
+                <td class="activity-col">Phase 5: Print Codex &amp; Live Check<br><em>Slides 14&ndash;15.</em></td>
                 <td class="desc-col">
-                    Synthesize the top 2&ndash;3 concrete fixes surfaced by QA and peer review across the room.<br>
-                    Preview Meeting #36 (Friday, December 4 &mdash; Wednesday timetable in this room): final polish, standalone offline package verification, SHA-256 <code>CHECKSUMS.txt</code>, tagged <code>v1.0.0</code> GitHub Release, and archival submission.
+                    Print / PDF from the live site (fix the <code>@media screen</code> rule if columns stack); About drawer shows creators, introduction, witness, policies and bibliography.
                 </td>
-                <td class="target-col">Prioritized fix list for Fri Dec 4</td>
+                <td class="target-col"><code>edition_print.pdf</code> exported</td>
+            </tr>
+            <tr>
+                <td class="time-col">11:10 &ndash; 11:20<br>(10 mins)</td>
+                <td class="activity-col">Phase 6: QA Sweep &amp; Preview<br><em>Slides 16&ndash;17.</em></td>
+                <td class="desc-col">
+                    Six-minute QA sweep on the live site (all five gates, Interlinear, <code>.wpop</code> links); write down anything still red as Friday's first fix. Preview Friday (Wednesday timetable, 10:30, MULH 3032): checksums and <code>v1.0.0</code>. Before Friday: Interactive Lesson 13.1 on Moodle.
+                </td>
+                <td class="target-col">QA (0) or a written fix list</td>
             </tr>
         </tbody>
     </table>
@@ -107,8 +111,8 @@
     <div class="card">
         <h4>Cohort Differentiated Checkpoints</h4>
         <ul>
-            <li><strong>Ace Long (she/her &mdash; 1791 Louis XVI Address, <code>BL Zweig MS 169</code>):</strong> Confirm French <code>xml:lang="fr"</code> sits on her text container so clicking <em>office</em> or <em>assembl&eacute;e</em> opens TLFi / Acad&eacute;mie fran&ccedil;aise links in <code>.wpop</code>; clear any lingering <code>dup_ids</code> or <code>unsourced_com</code> QA warnings; review the 1752 Treaty or 1760 sample edition in Lab B.</li>
-            <li><strong>Andromeda Julian (1752 Treaty Proclamation) &amp; Olyvia Kingston (1967 Maud Lewis Letter):</strong> Run the QA panel locally via <code>python3 -m http.server</code>, verify Wiktionary/OED lookup links in <code>.wpop</code>, clear any unlinked <code>&lt;s&gt;</code> warnings, and file a short <code>PEER_REVIEW.md</code> critique against the course sample or peer URL.</li>
+            <li><strong>Ace Long (she/her &mdash; 1791 Louis XVI Address, <code>BL Zweig MS 169</code>):</strong> Turn R1 and R2 into citations (<code>&lt;title&gt;</code>, <code>&lt;idno&gt;Zweig MS 169&lt;/idno&gt;</code>, <code>&lt;ref target&gt;</code> to the BL catalogue); add the Acad&eacute;mie fran&ccedil;aise 4e &eacute;d. (1762) and one modern study she actually read; repoint her three notes' <code>corresp</code>; confirm <code>xml:lang="fr"</code> drives TLFi links in <code>.wpop</code>.</li>
+            <li><strong>Andromeda Julian &amp; Olyvia Kingston (if present):</strong> Same sequence from <code>&lt;back&gt;</code> onward; anything unfinished goes on the Friday fix list.</li>
         </ul>
     </div>
 
