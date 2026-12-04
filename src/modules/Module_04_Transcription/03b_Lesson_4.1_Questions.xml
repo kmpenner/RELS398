@@ -189,7 +189,7 @@
       <text>05 Question: Short Forms and How to Record Them</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>In `&lt;expan&gt;θε&lt;ex&gt;ό&lt;/ex&gt;ς&lt;/expan&gt;`, what is the `&lt;ex&gt;` tag doing?</p>]]></text>
+      <text><![CDATA[<p>In `&lt;expan&gt;Maj&lt;ex&gt;es&lt;/ex&gt;ty&lt;/expan&gt;`, what is the `&lt;ex&gt;` tag doing?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text><![CDATA[<p>Encode the abbreviation and its expansion separately with `&lt;ex&gt;` marking supplied letters, so the model learns what is actually on the page.</p>]]></text>
@@ -361,7 +361,7 @@
       <text>09 Question: Setting Up the File Before You Type</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Why check that your editor really saves UTF-8 and that the normalization hook works *before* you start typing Greek?</p>]]></text>
+      <text><![CDATA[<p>Why check that your editor really saves UTF-8 and that the normalization hook works *before* you start typing accented or historical characters?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text><![CDATA[<p>Verify UTF-8, live schema validation, and the NFC hook before typing — a mixed-normalization ground truth invalidates Week 5.</p>]]></text>
@@ -373,7 +373,7 @@
     <shuffleanswers>true</shuffleanswers>
     <answernumbering>abc</answernumbering>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>A character-encoding mismatch corrupts every Greek character, and accents stored two different ways make Week 5's scores meaningless.</p>]]></text>
+      <text><![CDATA[<p>A character-encoding mismatch corrupts accented characters, and diacritics stored two different ways make Week 5's scores meaningless.</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Correct. Both are miserable to repair afterwards, and both are a two-minute check now.</p>]]></text>
       </feedback>
@@ -385,15 +385,15 @@
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Because Transkribus only accepts files that have passed a normalization check.</p>]]></text>
+      <text><![CDATA[<p>Because HTR software only accepts files that have passed a normalization check.</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Incorrect. The problem appears much later, when scores are computed against a reference stored differently.</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Because polytonic Greek cannot be typed at all without the hook installed.</p>]]></text>
+      <text><![CDATA[<p>Because French accents and historical symbols cannot be typed at all without the hook installed.</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Incorrect. You can type it perfectly well. The hook makes sure it is *stored* consistently.</p>]]></text>
+        <text><![CDATA[<p>Incorrect. You can type them perfectly well. The hook makes sure they are *stored* consistently.</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -465,9 +465,9 @@
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>It is required documentation for submitting the manuscript to Transkribus.</p>]]></text>
+      <text><![CDATA[<p>It is required documentation for submitting the document to an HTR tool.</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Incorrect. Transkribus asks for no such thing. The file is for you.</p>]]></text>
+        <text><![CDATA[<p>Incorrect. HTR software asks for no such thing. The file is for you.</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
@@ -493,7 +493,7 @@
       <text><![CDATA[<p>Why should you note how high above the line this scribe places the accents?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
-      <text><![CDATA[<p>Layout polygons drawn too tightly cut off Greek accents entirely, so note how high this hand places diacritics — you will adjust for it tomorrow.</p>]]></text>
+      <text><![CDATA[<p>Layout polygons drawn too tightly cut off accents and tall ascenders entirely, so note how high this hand places diacritics — you will adjust for it tomorrow.</p>]]></text>
     </generalfeedback>
     <defaultgrade>1.0000000</defaultgrade>
     <penalty>0.3333333</penalty>
@@ -772,7 +772,7 @@
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Because Transkribus rejects files whose line and zone counts disagree.</p>]]></text>
+      <text><![CDATA[<p>Because the HTR tool rejects files whose line and zone counts disagree.</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Incorrect. It will import them and quietly mismatch your text to the wrong images.</p>]]></text>
       </feedback>
@@ -821,9 +821,9 @@
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Because Transkribus imports from tags rather than from the working files.</p>]]></text>
+      <text><![CDATA[<p>Because the IIIF viewer imports from git tags rather than from the working files.</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Incorrect. Transkribus imports images from a web address and knows nothing about your tags.</p>]]></text>
+        <text><![CDATA[<p>Incorrect. The viewer reads your manifest and working XML and knows nothing about your git tags.</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -920,7 +920,7 @@
       <text>22 Question: What to Bring Tomorrow</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Why does your note on accent height matter for tomorrow specifically?</p>]]></text>
+      <text><![CDATA[<p>Why does your note on accent and ascender height matter for tomorrow specifically?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
       <text><![CDATA[<p>Bring a validated, tagged transcription and a note of this hand's diacritic height — polygon correction is Wednesday's first task.</p>]]></text>
@@ -932,13 +932,13 @@
     <shuffleanswers>true</shuffleanswers>
     <answernumbering>abc</answernumbering>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>Wednesday's first task is widening the line strips so accents fall inside them, and the note tells you how far to widen.</p>]]></text>
+      <text><![CDATA[<p>Wednesday's first task is widening the line strips so accents and loops fall inside them, and the note tells you how far to widen.</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Correct. Without it you are guessing at a setting that determines whether the model ever sees a breathing mark.</p>]]></text>
+        <text><![CDATA[<p>Correct. Without it you are guessing at a setting that determines whether the model ever sees a diacritic or tall ascender.</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Because Transkribus asks for the accent height when you create a collection.</p>]]></text>
+      <text><![CDATA[<p>Because HTR software asks for the accent height when you create a collection.</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Incorrect. It asks for no such thing. The measurement informs a correction you make yourself.</p>]]></text>
       </feedback>
@@ -966,7 +966,7 @@
       <text><![CDATA[<p>Which item on the Friday checklist most often catches people out, and why?</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
-      <text><![CDATA[<p>Test your full toolchain on the machine you will use Friday — push your repository, publish your manifest, install your keyboard.</p>]]></text>
+      <text><![CDATA[<p>Test your full toolchain on the machine you will use Friday — push your repository, publish your manifest, and test your keyboard and extensions.</p>]]></text>
     </generalfeedback>
     <defaultgrade>1.0000000</defaultgrade>
     <penalty>0.3333333</penalty>
@@ -975,9 +975,9 @@
     <shuffleanswers>true</shuffleanswers>
     <answernumbering>abc</answernumbering>
     <answer fraction="100" format="html">
-      <text><![CDATA[<p>The Greek keyboard — a layout installed on a lab machine is not installed on your own laptop.</p>]]></text>
+      <text><![CDATA[<p>Inputting accented or special historical characters — a keyboard layout or extension set up on a lab machine is not installed on your own laptop.</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Correct. Discovering that on Friday morning costs you the session, and installing it today takes two minutes.</p>]]></text>
+        <text><![CDATA[<p>Correct. Discovering that on Friday morning costs you the session, and configuring it today takes two minutes.</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
@@ -989,13 +989,13 @@
     <answer fraction="0" format="html">
       <text><![CDATA[<p>The XML editor, because most editors will not run outside the university network.</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Incorrect. They run fine offline. The schema must be reachable, which is worth checking, but the keyboard is the classic trap.</p>]]></text>
+        <text><![CDATA[<p>Incorrect. They run fine offline. The schema must be reachable, which is worth checking, but keyboard and extension setup is the classic trap.</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>The Transkribus credits, because they are only issued to on-campus machines.</p>]]></text>
+      <text><![CDATA[<p>The AI extension credits, because they are only issued to on-campus machines.</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Incorrect. Credits are tied to the class allowance, not to a location.</p>]]></text>
+        <text><![CDATA[<p>Incorrect. Access is tied to your account, not to a physical campus location.</p>]]></text>
       </feedback>
     </answer>
   </question>
@@ -1116,9 +1116,9 @@
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>The Greek accents, which tidying always removes.</p>]]></text>
+      <text><![CDATA[<p>The accents and diacritics, which tidying always removes.</p>]]></text>
       <feedback format="html">
-        <text><![CDATA[<p>Incorrect. Tidying usually keeps accents — it may even add ones the scribe omitted. The losses are elsewhere.</p>]]></text>
+        <text><![CDATA[<p>Incorrect. Tidying usually keeps accents — it may even add ones the writer omitted. The losses are elsewhere.</p>]]></text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
@@ -1165,7 +1165,7 @@
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Because Transkribus validates the file on import and rejects invalid TEI.</p>]]></text>
+      <text><![CDATA[<p>Because HTR software validates the file on import and rejects invalid TEI.</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Incorrect. It imports images, not your TEI file. The dependency is on your own next steps.</p>]]></text>
       </feedback>
@@ -1282,7 +1282,7 @@
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text><![CDATA[<p>Because no software currently reaches an acceptable error rate on Greek manuscripts.</p>]]></text>
+      <text><![CDATA[<p>Because no software currently reaches an acceptable error rate on historical documents.</p>]]></text>
       <feedback format="html">
         <text><![CDATA[<p>Incorrect. Some do very well. Even a perfect program would still need an independent reference to be shown to be perfect.</p>]]></text>
       </feedback>

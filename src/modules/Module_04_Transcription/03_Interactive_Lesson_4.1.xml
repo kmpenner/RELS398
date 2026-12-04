@@ -58,12 +58,12 @@
 <p>There are two ways to type out a manuscript, and they serve opposite purposes.</p>
 <p>A <strong>diplomatic</strong> transcription copies what is on the page, exactly: the original spelling, the original punctuation, the line breaks, the odd letter shapes, the abbreviations left short. It is loyal to the parchment.</p>
 <p>A <strong>normalized</strong> transcription tidies all of that up. It fixes the spelling, spells out the abbreviations, and uses modern punctuation. It is loyal to the words, not to the page (AlKendi et al., 2024).</p>
-<table>
+<table class="table table-bordered">
 <thead>
 <tr>
-<th>Feature</th>
-<th>Diplomatic</th>
-<th>Normalized</th>
+<th scope="col">Feature</th>
+<th scope="col">Diplomatic</th>
+<th scope="col">Normalized</th>
 </tr>
 </thead>
 <tbody>
@@ -216,12 +216,12 @@
   <question type="description"><name><text>04 Content: The Tags You Will Actually Use</text></name><questiontext format="html"><text><![CDATA[
 <h3>The Tags You Will Actually Use</h3>
 <p>You need a small set of tags, used the same way every time. These cover most of what you will meet (TEI Consortium, 2026).</p>
-<table>
+<table class="table table-bordered">
 <thead>
 <tr>
-<th>Tag</th>
-<th>What it records</th>
-<th>Example</th>
+<th scope="col">Tag</th>
+<th scope="col">What it records</th>
+<th scope="col">Example</th>
 </tr>
 </thead>
 <tbody>
@@ -347,12 +347,12 @@
 &lt;/choice&gt;
 </code></pre>
 <p>The <code>&lt;ex&gt;</code> tag marks the letters <em>you</em> supplied, which the scribe did not write. It lets software print those letters in italics, the traditional convention, and it shows exactly where the ink stops and your guess starts.</p>
-<table>
+<table class="table table-bordered">
 <thead>
 <tr>
-<th>Kind of short form</th>
-<th>What it looks like</th>
-<th>How to encode it</th>
+<th scope="col">Kind of short form</th>
+<th scope="col">What it looks like</th>
+<th scope="col">How to encode it</th>
 </tr>
 </thead>
 <tbody>
@@ -388,7 +388,7 @@
       <text>05 Question: Short Forms and How to Record Them</text>
     </name>
     <questiontext format="html">
-      <text>&lt;p&gt;In `&amp;lt;expan&amp;gt;θε&amp;lt;ex&amp;gt;ό&amp;lt;/ex&amp;gt;ς&amp;lt;/expan&amp;gt;`, what is the `&amp;lt;ex&amp;gt;` tag doing?&lt;/p&gt;</text>
+      <text>&lt;p&gt;In `&amp;lt;expan&amp;gt;Maj&amp;lt;ex&amp;gt;es&amp;lt;/ex&amp;gt;ty&amp;lt;/expan&amp;gt;`, what is the `&amp;lt;ex&amp;gt;` tag doing?&lt;/p&gt;</text>
     </questiontext>
     <generalfeedback format="html">
       <text>&lt;p&gt;Encode the abbreviation and its expansion separately with `&amp;lt;ex&amp;gt;` marking supplied letters, so the model learns what is actually on the page.&lt;/p&gt;</text>
@@ -431,12 +431,12 @@
 <h3>Saying What You Cannot Read</h3>
 <p>Your transcription has to admit its own limits. Typing a word plainly is a claim that you read it confidently. Making that claim when it is not true is an error, even if the word turns out to be right.</p>
 <p>Four different situations need four different tags.</p>
-<table>
+<table class="table table-bordered">
 <thead>
 <tr>
-<th>Situation</th>
-<th>Tag</th>
-<th>What it means</th>
+<th scope="col">Situation</th>
+<th scope="col">Tag</th>
+<th scope="col">What it means</th>
 </tr>
 </thead>
 <tbody>
@@ -518,12 +518,12 @@
   <question type="description"><name><text>07 Content: When the Scribe Corrected Themselves</text></name><questiontext format="html"><text><![CDATA[
 <h3>When the Scribe Corrected Themselves</h3>
 <p>Manuscripts record their own editing. A scribe crossed a word out and wrote another above it. Somebody later did the same. Those marks are often the most useful evidence a single copy offers.</p>
-<table>
+<table class="table table-bordered">
 <thead>
 <tr>
-<th>What happened</th>
-<th>Tag</th>
-<th>What to record</th>
+<th scope="col">What happened</th>
+<th scope="col">Tag</th>
+<th scope="col">What to record</th>
 </tr>
 </thead>
 <tbody>
@@ -614,8 +614,16 @@
 &lt;lb n=&quot;2&quot; facs=&quot;#f42r_l02&quot;/&gt;γος ἦν πρὸς τὸν θεόν
 </code></pre>
 <p>Notice the word split across the two lines — <code>λό</code> then <code>γος</code>. Type it split, as written. Do not add a hyphen and do not quietly join it up. Whether you also mark the split with <code>break="no"</code> is your choice; pick one habit and keep it.</p>
-<p><strong>Vocabulary.</strong> <em>Layout analysis</em> — software finding the lines on a page before reading them. <em>Ruling</em> — the guide lines scored on the page for the scribe to write along.</p>
-<p><strong>Takeaway:</strong> Line divisions are structural here — HTR trains on lines, your zones bind per line, and line breaks are codicological evidence.</p>
+<p><strong>Verse is where this gets interesting.</strong> So far <code>&lt;lb/&gt;</code> has been the only kind of line we needed, because in prose the line on the page is just where the ink ran out. In verse there are <em>two</em> kinds of line, and they are not the same thing.</p>
+<p>A <code>&lt;lb/&gt;</code> is a line on the paper. An <code>&lt;l&gt;</code> is a line of the poem — the metrical line, the one you hear. Usually they coincide. Often, in a manuscript, they do not: the scribe reaches the edge of the page mid-verse and carries the rest onto the next physical line.</p>
+<pre><code class="language-xml">&lt;lg&gt;
+  &lt;l&gt;&lt;lb n=&quot;1&quot;/&gt;Because I could not stop for Death —&lt;/l&gt;
+  &lt;l&gt;&lt;lb n=&quot;2&quot;/&gt;He kindly stopped&lt;lb n=&quot;3&quot;/&gt;for me —&lt;/l&gt;
+&lt;/lg&gt;
+</code></pre>
+<p>The second <code>&lt;l&gt;</code> is <strong>one</strong> line of the poem written across <strong>two</strong> lines of paper, so it holds two <code>&lt;lb/&gt;</code> markers. Do not break the <code>&lt;l&gt;</code> to match the page. The metre belongs to the text; the lineation belongs to the artifact, and you are recording both separately precisely so you can tell them apart later.</p>
+<p><strong>Vocabulary.</strong> <em>Layout analysis</em> — software finding the lines on a page before reading them. <em>Ruling</em> — the guide lines scored on the page for the scribe to write along. <em>Metrical line</em> — a line of verse as composed, which may or may not match a line as written.</p>
+<p><strong>Takeaway:</strong> Line divisions are structural here — HTR trains on lines, your zones bind per line, and line breaks are codicological evidence. In verse, keep <code>&lt;l&gt;</code> (the line you hear) separate from <code>&lt;lb/&gt;</code> (the line you see).</p>
 <hr />
 ]]></text></questiontext><generalfeedback format="html"><text /></generalfeedback><penalty>0</penalty><hidden>0</hidden></question>
 <question type="multichoice">
@@ -672,11 +680,26 @@
   &lt;text&gt;&lt;body&gt;
       &lt;div type=&quot;passage&quot; n=&quot;1&quot;&gt;
         &lt;pb n=&quot;42r&quot; facs=&quot;#f42r&quot;/&gt;
-        &lt;lb n=&quot;1&quot; facs=&quot;#f42r_l01&quot;/&gt;
+        &lt;p&gt;&lt;lb n=&quot;1&quot; facs=&quot;#f42r_l01&quot;/&gt;&lt;/p&gt;
       &lt;/div&gt;
   &lt;/body&gt;&lt;/text&gt;
 &lt;/TEI&gt;
 </code></pre>
+<p><strong>What the containers are.</strong> A <code>&lt;div&gt;</code> is a division — a chunk of the text treated as a unit. It is deliberately generic, which is why you say what kind it is with <code>type</code>: <code>type="passage"</code>, <code>type="decree"</code>, <code>type="letter"</code>. It is the outer box everything else sits in.</p>
+<p>Inside it you need a container for the running text itself, and which one you use depends on what you are transcribing:</p>
+<ul>
+<li><strong>Prose</strong> — a letter, a decree, a treaty, a narrative — goes in <code>&lt;p&gt;</code>, a paragraph.</li>
+<li><strong>Verse</strong> — anything with metrical lines — goes in <code>&lt;lg&gt;</code>, a <em>line group</em>, which holds <code>&lt;l&gt;</code> elements, one per line of the poem. An <code>&lt;lg&gt;</code> is usually a stanza; if the poem has no stanza breaks, one <code>&lt;lg&gt;</code> for the whole thing is fine.</li>
+</ul>
+<p>So a poem's skeleton looks like this instead:</p>
+<pre><code class="language-xml">      &lt;div type=&quot;poem&quot; n=&quot;1&quot;&gt;
+        &lt;pb n=&quot;1r&quot; facs=&quot;#f1r&quot;/&gt;
+        &lt;lg&gt;
+          &lt;l&gt;&lt;lb n=&quot;1&quot; facs=&quot;#f1r_l01&quot;/&gt;&lt;/l&gt;
+        &lt;/lg&gt;
+      &lt;/div&gt;
+</code></pre>
+<p>Note what stays the same in both: <code>&lt;pb/&gt;</code> and <code>&lt;lb/&gt;</code> are <em>inside</em> the containers, never wrapped around them. A milestone marks a point in the flow of the text; it never owns the text. That is the whole physical-versus-logical distinction in one rule.</p>
 <p>Three checks before you type a single Greek letter.</p>
 <p>Check the file says UTF-8 <em>and</em> that your editor is really saving UTF-8. If those disagree, every Greek character is corrupted, and fixing it afterwards is miserable.</p>
 <p>Check the schema is attached, so your editor flags mistakes as you type. A <em>schema</em> is the rulebook saying which tags are allowed where.</p>
@@ -691,7 +714,7 @@
       <text>09 Question: Setting Up the File Before You Type</text>
     </name>
     <questiontext format="html">
-      <text>&lt;p&gt;Why check that your editor really saves UTF-8 and that the normalization hook works *before* you start typing Greek?&lt;/p&gt;</text>
+      <text>&lt;p&gt;Why check that your editor really saves UTF-8 and that the normalization hook works *before* you start typing accented or historical characters?&lt;/p&gt;</text>
     </questiontext>
     <generalfeedback format="html">
       <text>&lt;p&gt;Verify UTF-8, live schema validation, and the NFC hook before typing — a mixed-normalization ground truth invalidates Week 5.&lt;/p&gt;</text>
@@ -703,7 +726,7 @@
     <shuffleanswers>true</shuffleanswers>
     <answernumbering>abc</answernumbering>
     <answer fraction="100" format="html">
-      <text>&lt;p&gt;A character-encoding mismatch corrupts every Greek character, and accents stored two different ways make Week 5's scores meaningless.&lt;/p&gt;</text>
+      <text>&lt;p&gt;A character-encoding mismatch corrupts accented characters, and diacritics stored two different ways make Week 5's scores meaningless.&lt;/p&gt;</text>
       <feedback format="html">
         <text>&lt;p&gt;Correct. Both are miserable to repair afterwards, and both are a two-minute check now.&lt;/p&gt;</text>
       </feedback>
@@ -715,15 +738,15 @@
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text>&lt;p&gt;Because Transkribus only accepts files that have passed a normalization check.&lt;/p&gt;</text>
+      <text>&lt;p&gt;Because HTR software only accepts files that have passed a normalization check.&lt;/p&gt;</text>
       <feedback format="html">
         <text>&lt;p&gt;Incorrect. The problem appears much later, when scores are computed against a reference stored differently.&lt;/p&gt;</text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text>&lt;p&gt;Because polytonic Greek cannot be typed at all without the hook installed.&lt;/p&gt;</text>
+      <text>&lt;p&gt;Because French accents and historical symbols cannot be typed at all without the hook installed.&lt;/p&gt;</text>
       <feedback format="html">
-        <text>&lt;p&gt;Incorrect. You can type it perfectly well. The hook makes sure it is *stored* consistently.&lt;/p&gt;</text>
+        <text>&lt;p&gt;Incorrect. You can type them perfectly well. The hook makes sure they are *stored* consistently.&lt;/p&gt;</text>
       </feedback>
     </answer>
   </question>
@@ -795,11 +818,11 @@
 <h3>Getting to Know the Hand</h3>
 <p>Before typing in bulk, spend fifteen minutes studying the handwriting. It saves hours.</p>
 <p>Go through the alphabet. For each letter, find several clear examples and note how this particular scribe draws it. Pay most attention to letters that look alike.</p>
-<table>
+<table class="table table-bordered">
 <thead>
 <tr>
-<th>What to look at</th>
-<th>Question to answer</th>
+<th scope="col">What to look at</th>
+<th scope="col">Question to answer</th>
 </tr>
 </thead>
 <tbody>
@@ -862,9 +885,9 @@
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text>&lt;p&gt;It is required documentation for submitting the manuscript to Transkribus.&lt;/p&gt;</text>
+      <text>&lt;p&gt;It is required documentation for submitting the document to an HTR tool.&lt;/p&gt;</text>
       <feedback format="html">
-        <text>&lt;p&gt;Incorrect. Transkribus asks for no such thing. The file is for you.&lt;/p&gt;</text>
+        <text>&lt;p&gt;Incorrect. HTR software asks for no such thing. The file is for you.&lt;/p&gt;</text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
@@ -902,7 +925,7 @@
       <text>&lt;p&gt;Why should you note how high above the line this scribe places the accents?&lt;/p&gt;</text>
     </questiontext>
     <generalfeedback format="html">
-      <text>&lt;p&gt;Layout polygons drawn too tightly cut off Greek accents entirely, so note how high this hand places diacritics — you will adjust for it tomorrow.&lt;/p&gt;</text>
+      <text>&lt;p&gt;Layout polygons drawn too tightly cut off accents and tall ascenders entirely, so note how high this hand places diacritics — you will adjust for it tomorrow.&lt;/p&gt;</text>
     </generalfeedback>
     <defaultgrade>1.0000000</defaultgrade>
     <penalty>0.3333333</penalty>
@@ -942,12 +965,12 @@
 <h3>When There Are No Spaces Between Words</h3>
 <p>Many Greek manuscripts are written with no gaps between words at all. If yours is, decide today how you will handle it. Do not just drift into a habit.</p>
 <p>The practice is called <em>scriptio continua</em>, and the reader was expected to work out where words ended. It puts you in a bind. Copying the page faithfully means typing with no spaces. But text with no spaces is nearly useless for comparing copies or looking up words. And adding spaces is an interpretation — the kind a diplomatic transcription is not supposed to make quietly.</p>
-<table>
+<table class="table table-bordered">
 <thead>
 <tr>
-<th>What you could do</th>
-<th>Faithful to the page?</th>
-<th>Useful later?</th>
+<th scope="col">What you could do</th>
+<th scope="col">Faithful to the page?</th>
+<th scope="col">Useful later?</th>
 </tr>
 </thead>
 <tbody>
@@ -1083,12 +1106,12 @@
 <p>Less accurate than you would think. That matters, because Week 5 treats your file as the correct answer.</p>
 <p>Typing a page once produces mistakes at a low but real rate. They are not scattered randomly. They cluster on unfamiliar letter shapes, on short forms, on damaged patches, and on passages you already knew — where you read instead of looking.</p>
 <p>The standard fix is <strong>double-keying</strong>: type the same page twice, independently, then compare the two versions. Wherever they agree, you are almost certainly right. Wherever they differ is exactly where you need to look again.</p>
-<table>
+<table class="table table-bordered">
 <thead>
 <tr>
-<th>Method</th>
-<th>Accuracy</th>
-<th>Effort</th>
+<th scope="col">Method</th>
+<th scope="col">Accuracy</th>
+<th scope="col">Effort</th>
 </tr>
 </thead>
 <tbody>
@@ -1167,12 +1190,12 @@
 <h3>How Much to Get Done Today</h3>
 <p>Aim for <strong>one page, done properly</strong>, fully marked up. If your passage is short and the writing is clear, you may get further.</p>
 <p>Do not trade care for quantity. One carefully typed page is a usable answer key. Three sloppy ones are worse than nothing, because tomorrow the software learns your mistakes.</p>
-<table>
+<table class="table table-bordered">
 <thead>
 <tr>
-<th>Priority</th>
-<th>Task</th>
-<th>Why</th>
+<th scope="col">Priority</th>
+<th scope="col">Task</th>
+<th scope="col">Why</th>
 </tr>
 </thead>
 <tbody>
@@ -1263,12 +1286,12 @@
 <p>A decision for when you go beyond today's page.</p>
 <p>The obvious approach is to work straight through: finish 42r, then 42v, then 43r. For building an edition, that is right. For teaching software to read, it is wrong.</p>
 <p>Programs struggle with anything unlike what they were trained on. Train on fifty pages in a row and the program learns that stretch of the book — its particular ink, its particular layout — then stumbles on pages that differ. Spreading your pages across the whole manuscript shows it the variety it will actually face (Geelhaar, 2022).</p>
-<table>
+<table class="table table-bordered">
 <thead>
 <tr>
-<th>How you pick pages</th>
-<th>What it teaches the program</th>
-<th>Good for</th>
+<th scope="col">How you pick pages</th>
+<th scope="col">What it teaches the program</th>
+<th scope="col">Good for</th>
 </tr>
 </thead>
 <tbody>
@@ -1352,12 +1375,12 @@
   <question type="description"><name><text>18 Content: Checking Your Work Before You Save It</text></name><questiontext format="html"><text><![CDATA[
 <h3>Checking Your Work Before You Save It</h3>
 <p>Check two things: that the file is structurally sound, and that the reading is right.</p>
-<table>
+<table class="table table-bordered">
 <thead>
 <tr>
-<th>Check</th>
-<th>How</th>
-<th>Catches</th>
+<th scope="col">Check</th>
+<th scope="col">How</th>
+<th scope="col">Catches</th>
 </tr>
 </thead>
 <tbody>
@@ -1437,7 +1460,7 @@ echo &quot;zone: $(grep -c '&lt;zone ' edition/edition.xml)&quot;
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text>&lt;p&gt;Because Transkribus rejects files whose line and zone counts disagree.&lt;/p&gt;</text>
+      <text>&lt;p&gt;Because the HTR tool rejects files whose line and zone counts disagree.&lt;/p&gt;</text>
       <feedback format="html">
         <text>&lt;p&gt;Incorrect. It will import them and quietly mismatch your text to the wrong images.&lt;/p&gt;</text>
       </feedback>
@@ -1513,9 +1536,9 @@ AI-Generated: false
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text>&lt;p&gt;Because Transkribus imports from tags rather than from the working files.&lt;/p&gt;</text>
+      <text>&lt;p&gt;Because the IIIF viewer imports from git tags rather than from the working files.&lt;/p&gt;</text>
       <feedback format="html">
-        <text>&lt;p&gt;Incorrect. Transkribus imports images from a web address and knows nothing about your tags.&lt;/p&gt;</text>
+        <text>&lt;p&gt;Incorrect. The viewer reads your manifest and working XML and knows nothing about your git tags.&lt;/p&gt;</text>
       </feedback>
     </answer>
   </question>
@@ -1526,12 +1549,12 @@ AI-Generated: false
 <h3>What Rides on Getting This Right</h3>
 <p>Every number you report this term is calculated against this one file. If it contains a mistake, three things follow, and each is worse than it sounds.</p>
 <p>A correct machine reading at that spot gets marked <em>wrong</em>, which pushes the error rate up. A program trained on the file <em>learns</em> the mistake and repeats it everywhere. And in Week 5, when you compare machine output against your file and find a difference, you will probably "fix" the machine to match your own error — because your file is the reference.</p>
-<table>
+<table class="table table-bordered">
 <thead>
 <tr>
-<th>Your file's condition</th>
-<th>Effect on the numbers</th>
-<th>Effect on training</th>
+<th scope="col">Your file's condition</th>
+<th scope="col">Effect on the numbers</th>
+<th scope="col">Effect on training</th>
 </tr>
 </thead>
 <tbody>
@@ -1689,7 +1712,7 @@ AI-Generated: false
       <text>22 Question: What to Bring Tomorrow</text>
     </name>
     <questiontext format="html">
-      <text>&lt;p&gt;Why does your note on accent height matter for tomorrow specifically?&lt;/p&gt;</text>
+      <text>&lt;p&gt;Why does your note on accent and ascender height matter for tomorrow specifically?&lt;/p&gt;</text>
     </questiontext>
     <generalfeedback format="html">
       <text>&lt;p&gt;Bring a validated, tagged transcription and a note of this hand's diacritic height — polygon correction is Wednesday's first task.&lt;/p&gt;</text>
@@ -1701,13 +1724,13 @@ AI-Generated: false
     <shuffleanswers>true</shuffleanswers>
     <answernumbering>abc</answernumbering>
     <answer fraction="100" format="html">
-      <text>&lt;p&gt;Wednesday's first task is widening the line strips so accents fall inside them, and the note tells you how far to widen.&lt;/p&gt;</text>
+      <text>&lt;p&gt;Wednesday's first task is widening the line strips so accents and loops fall inside them, and the note tells you how far to widen.&lt;/p&gt;</text>
       <feedback format="html">
-        <text>&lt;p&gt;Correct. Without it you are guessing at a setting that determines whether the model ever sees a breathing mark.&lt;/p&gt;</text>
+        <text>&lt;p&gt;Correct. Without it you are guessing at a setting that determines whether the model ever sees a diacritic or tall ascender.&lt;/p&gt;</text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text>&lt;p&gt;Because Transkribus asks for the accent height when you create a collection.&lt;/p&gt;</text>
+      <text>&lt;p&gt;Because HTR software asks for the accent height when you create a collection.&lt;/p&gt;</text>
       <feedback format="html">
         <text>&lt;p&gt;Incorrect. It asks for no such thing. The measurement informs a correction you make yourself.&lt;/p&gt;</text>
       </feedback>
@@ -1754,7 +1777,7 @@ AI-Generated: false
       <text>&lt;p&gt;Which item on the Friday checklist most often catches people out, and why?&lt;/p&gt;</text>
     </questiontext>
     <generalfeedback format="html">
-      <text>&lt;p&gt;Test your full toolchain on the machine you will use Friday — push your repository, publish your manifest, install your keyboard.&lt;/p&gt;</text>
+      <text>&lt;p&gt;Test your full toolchain on the machine you will use Friday — push your repository, publish your manifest, and test your keyboard and extensions.&lt;/p&gt;</text>
     </generalfeedback>
     <defaultgrade>1.0000000</defaultgrade>
     <penalty>0.3333333</penalty>
@@ -1763,9 +1786,9 @@ AI-Generated: false
     <shuffleanswers>true</shuffleanswers>
     <answernumbering>abc</answernumbering>
     <answer fraction="100" format="html">
-      <text>&lt;p&gt;The Greek keyboard — a layout installed on a lab machine is not installed on your own laptop.&lt;/p&gt;</text>
+      <text>&lt;p&gt;Inputting accented or special historical characters — a keyboard layout or extension set up on a lab machine is not installed on your own laptop.&lt;/p&gt;</text>
       <feedback format="html">
-        <text>&lt;p&gt;Correct. Discovering that on Friday morning costs you the session, and installing it today takes two minutes.&lt;/p&gt;</text>
+        <text>&lt;p&gt;Correct. Discovering that on Friday morning costs you the session, and configuring it today takes two minutes.&lt;/p&gt;</text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
@@ -1777,13 +1800,13 @@ AI-Generated: false
     <answer fraction="0" format="html">
       <text>&lt;p&gt;The XML editor, because most editors will not run outside the university network.&lt;/p&gt;</text>
       <feedback format="html">
-        <text>&lt;p&gt;Incorrect. They run fine offline. The schema must be reachable, which is worth checking, but the keyboard is the classic trap.&lt;/p&gt;</text>
+        <text>&lt;p&gt;Incorrect. They run fine offline. The schema must be reachable, which is worth checking, but keyboard and extension setup is the classic trap.&lt;/p&gt;</text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text>&lt;p&gt;The Transkribus credits, because they are only issued to on-campus machines.&lt;/p&gt;</text>
+      <text>&lt;p&gt;The AI extension credits, because they are only issued to on-campus machines.&lt;/p&gt;</text>
       <feedback format="html">
-        <text>&lt;p&gt;Incorrect. Credits are tied to the class allowance, not to a location.&lt;/p&gt;</text>
+        <text>&lt;p&gt;Incorrect. Access is tied to your account, not to a physical campus location.&lt;/p&gt;</text>
       </feedback>
     </answer>
   </question>
@@ -1793,12 +1816,12 @@ AI-Generated: false
   <question type="description"><name><text>24 Content: Studying Your Own Mistakes</text></name><questiontext format="html"><text><![CDATA[
 <h3>Studying Your Own Mistakes</h3>
 <p>When you finish the page, look back over it — not for individual slips, but for the <em>kinds</em> of slip you make. Patterns tell you something single errors do not.</p>
-<table>
+<table class="table table-bordered">
 <thead>
 <tr>
-<th>Pattern</th>
-<th>Likely cause</th>
-<th>What to do</th>
+<th scope="col">Pattern</th>
+<th scope="col">Likely cause</th>
+<th scope="col">What to do</th>
 </tr>
 </thead>
 <tbody>
@@ -1995,9 +2018,9 @@ AI-Generated: false
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text>&lt;p&gt;The Greek accents, which tidying always removes.&lt;/p&gt;</text>
+      <text>&lt;p&gt;The accents and diacritics, which tidying always removes.&lt;/p&gt;</text>
       <feedback format="html">
-        <text>&lt;p&gt;Incorrect. Tidying usually keeps accents — it may even add ones the scribe omitted. The losses are elsewhere.&lt;/p&gt;</text>
+        <text>&lt;p&gt;Incorrect. Tidying usually keeps accents — it may even add ones the writer omitted. The losses are elsewhere.&lt;/p&gt;</text>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
@@ -2069,7 +2092,7 @@ AI-Generated: false
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text>&lt;p&gt;Because Transkribus validates the file on import and rejects invalid TEI.&lt;/p&gt;</text>
+      <text>&lt;p&gt;Because HTR software validates the file on import and rejects invalid TEI.&lt;/p&gt;</text>
       <feedback format="html">
         <text>&lt;p&gt;Incorrect. It imports images, not your TEI file. The dependency is on your own next steps.&lt;/p&gt;</text>
       </feedback>
@@ -2080,13 +2103,13 @@ AI-Generated: false
   
   <question type="description"><name><text>28 Content: Where This Leads</text></name><questiontext format="html"><text><![CDATA[
 <h3>Where This Leads</h3>
-<table>
+<table class="table table-bordered">
 <thead>
 <tr>
-<th>Meeting</th>
-<th>Step</th>
-<th>What you do</th>
-<th>Today's file serves as</th>
+<th scope="col">Meeting</th>
+<th scope="col">Step</th>
+<th scope="col">What you do</th>
+<th scope="col">Today's file serves as</th>
 </tr>
 </thead>
 <tbody>
@@ -2293,7 +2316,7 @@ interchange</em>. https://www.tei-c.org/release/doc/tei-p5-doc/en/html/</p>
       </feedback>
     </answer>
     <answer fraction="0" format="html">
-      <text>&lt;p&gt;Because no software currently reaches an acceptable error rate on Greek manuscripts.&lt;/p&gt;</text>
+      <text>&lt;p&gt;Because no software currently reaches an acceptable error rate on historical documents.&lt;/p&gt;</text>
       <feedback format="html">
         <text>&lt;p&gt;Incorrect. Some do very well. Even a perfect program would still need an independent reference to be shown to be perfect.&lt;/p&gt;</text>
       </feedback>
