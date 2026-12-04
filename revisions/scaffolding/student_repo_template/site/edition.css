@@ -976,12 +976,40 @@ tei-s.s-sel { background: var(--sent-bg); }
 
   .workspace {
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 1rem;
+    grid-template-columns: 0.9fr 1.1fr 1fr;
+    gap: 0.85rem;
   }
 
   #paneFacsimile {
-    display: none;
+    display: flex;
+    page-break-inside: avoid;
+  }
+
+  #paneFacsimile .facs-body {
+    background: #ffffff;
+    min-height: 0;
+  }
+
+  #paneFacsimile .svg-transform img {
+    max-height: 8.5in;
+    box-shadow: none;
+    border: 1px solid #cbd5e1;
+  }
+
+  #app[data-view="diplomatic"] #sourceBody {
+    counter-reset: lb-num;
+  }
+
+  #app[data-view="diplomatic"] #sourceBody tei-lb::before {
+    counter-increment: lb-num;
+    content: counter(lb-num);
+    display: inline-block;
+    width: 1.6em;
+    margin-right: 0.45em;
+    font-family: var(--font-sans);
+    font-size: 7.5pt;
+    color: #64748b;
+    text-align: right;
   }
 
   .pane {

@@ -984,12 +984,40 @@ tei-s.s-sel { background: var(--sent-bg); }
 
   .workspace {
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 1rem;
+    grid-template-columns: 0.9fr 1.1fr 1fr;
+    gap: 0.85rem;
   }
 
   #paneFacsimile {
-    display: none;
+    display: flex;
+    page-break-inside: avoid;
+  }
+
+  #paneFacsimile .facs-body {
+    background: #ffffff;
+    min-height: 0;
+  }
+
+  #paneFacsimile .svg-transform img {
+    max-height: 8.5in;
+    box-shadow: none;
+    border: 1px solid #cbd5e1;
+  }
+
+  #app[data-view="diplomatic"] #sourceBody {
+    counter-reset: lb-num;
+  }
+
+  #app[data-view="diplomatic"] #sourceBody tei-lb::before {
+    counter-increment: lb-num;
+    content: counter(lb-num);
+    display: inline-block;
+    width: 1.6em;
+    margin-right: 0.45em;
+    font-family: var(--font-sans);
+    font-size: 7.5pt;
+    color: #64748b;
+    text-align: right;
   }
 
   .pane {
@@ -1022,7 +1050,7 @@ tei-s.s-sel { background: var(--sent-bg); }
   }
 }
 
-@media (max-width: 960px) {
+@media screen and (max-width: 960px) {
   #app { height: auto; min-height: 100vh; }
   .workspace {
     grid-template-columns: 1fr;
@@ -2143,6 +2171,47 @@ tei-s.s-sel { background: var(--sent-bg); }
         details: [...new Set(unresolvedResp)],
       },
     ];
+
+    // Layer integrity & drift checks (THREAD3 checks.js)
+    const layerWarnings = [];
+    const untracedChoices = Array.from(els.sourceBody.querySelectorAll("tei-choice")).filter((ch) => {
+      const hasOrig = !!ch.querySelector("tei-orig, tei-abbr, tei-sic");
+      const hasReg = !!ch.querySelector("tei-reg, tei-expan, tei-corr");
+      return hasReg && !hasOrig;
+    });
+    if (untracedChoices.length) {
+      layerWarnings.push(`orig_untraced: ${untracedChoices.length} <choice> element(s) have <reg>/<expan>/<corr> without <orig>/<abbr>/<sic>`);
+    }
+    if (state.docs.source) {
+      const diploDiv = Array.from(state.docs.source.getElementsByTagName("*")).find(
+        (el) => el.localName.toLowerCase() === "div" && (el.getAttribute("subtype") || "").toLowerCase() === "diplomatic"
+      );
+      const normDiv = Array.from(state.docs.source.getElementsByTagName("*")).find(
+        (el) => el.localName.toLowerCase() === "div" && ["normalized", "regularized"].includes((el.getAttribute("subtype") || "").toLowerCase())
+      );
+      if (diploDiv && normDiv) {
+        const dWords = diploDiv.getElementsByTagNameNS(TEI_NS, "w").length;
+        const nWords = normDiv.getElementsByTagNameNS(TEI_NS, "w").length;
+        if (dWords > 0 && nWords === 0 && !normDiv.textContent.trim()) {
+          layerWarnings.push("total_layer_loss: normalized edition div is empty");
+        } else if (dWords > 0 && nWords > 0 && Math.abs(dWords - nWords) / dWords > 0.15) {
+          layerWarnings.push(`word_drift: diplomatic (${dWords} <w>) vs normalized (${nWords} <w>)`);
+        }
+        const entTags = ["persName", "placeName", "orgName", "date"];
+        const dEnts = entTags.reduce((acc, t) => acc + diploDiv.getElementsByTagNameNS(TEI_NS, t).length, 0);
+        const nEnts = entTags.reduce((acc, t) => acc + normDiv.getElementsByTagNameNS(TEI_NS, t).length, 0);
+        if (dEnts > 0 && nEnts === 0) {
+          layerWarnings.push(`markup_lost: ${dEnts} entity/date tags in diplomatic missing from normalized`);
+        }
+      }
+    }
+    checks.push({
+      id: "layer_integrity",
+      label: "Layer integrity & drift (orig_untraced, word_drift, markup_lost)",
+      status: layerWarnings.length ? "warn" : "ok",
+      summary: layerWarnings.length ? `${layerWarnings.length} layer integrity warning(s).` : "All transcription and normalization layers preserve structure and origin tracing.",
+      details: layerWarnings,
+    });
 
     state.qaChecks = checks;
     const errCount = checks.filter((c) => c.status === "error").length;

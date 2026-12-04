@@ -978,6 +978,47 @@
       },
     ];
 
+    // Layer integrity & drift checks (THREAD3 checks.js)
+    const layerWarnings = [];
+    const untracedChoices = Array.from(els.sourceBody.querySelectorAll("tei-choice")).filter((ch) => {
+      const hasOrig = !!ch.querySelector("tei-orig, tei-abbr, tei-sic");
+      const hasReg = !!ch.querySelector("tei-reg, tei-expan, tei-corr");
+      return hasReg && !hasOrig;
+    });
+    if (untracedChoices.length) {
+      layerWarnings.push(`orig_untraced: ${untracedChoices.length} <choice> element(s) have <reg>/<expan>/<corr> without <orig>/<abbr>/<sic>`);
+    }
+    if (state.docs.source) {
+      const diploDiv = Array.from(state.docs.source.getElementsByTagName("*")).find(
+        (el) => el.localName.toLowerCase() === "div" && (el.getAttribute("subtype") || "").toLowerCase() === "diplomatic"
+      );
+      const normDiv = Array.from(state.docs.source.getElementsByTagName("*")).find(
+        (el) => el.localName.toLowerCase() === "div" && ["normalized", "regularized"].includes((el.getAttribute("subtype") || "").toLowerCase())
+      );
+      if (diploDiv && normDiv) {
+        const dWords = diploDiv.getElementsByTagNameNS(TEI_NS, "w").length;
+        const nWords = normDiv.getElementsByTagNameNS(TEI_NS, "w").length;
+        if (dWords > 0 && nWords === 0 && !normDiv.textContent.trim()) {
+          layerWarnings.push("total_layer_loss: normalized edition div is empty");
+        } else if (dWords > 0 && nWords > 0 && Math.abs(dWords - nWords) / dWords > 0.15) {
+          layerWarnings.push(`word_drift: diplomatic (${dWords} <w>) vs normalized (${nWords} <w>)`);
+        }
+        const entTags = ["persName", "placeName", "orgName", "date"];
+        const dEnts = entTags.reduce((acc, t) => acc + diploDiv.getElementsByTagNameNS(TEI_NS, t).length, 0);
+        const nEnts = entTags.reduce((acc, t) => acc + normDiv.getElementsByTagNameNS(TEI_NS, t).length, 0);
+        if (dEnts > 0 && nEnts === 0) {
+          layerWarnings.push(`markup_lost: ${dEnts} entity/date tags in diplomatic missing from normalized`);
+        }
+      }
+    }
+    checks.push({
+      id: "layer_integrity",
+      label: "Layer integrity & drift (orig_untraced, word_drift, markup_lost)",
+      status: layerWarnings.length ? "warn" : "ok",
+      summary: layerWarnings.length ? `${layerWarnings.length} layer integrity warning(s).` : "All transcription and normalization layers preserve structure and origin tracing.",
+      details: layerWarnings,
+    });
+
     state.qaChecks = checks;
     const errCount = checks.filter((c) => c.status === "error").length;
     const warnCount = checks.filter((c) => c.status === "warn").length;
