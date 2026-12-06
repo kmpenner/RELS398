@@ -17,6 +17,7 @@ from pathlib import Path
 from playwright.sync_api import sync_playwright
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "shared" / "scripts"))
 from gemini_ui import (
     ModelSelectionError, UsageLimitError, ensure_model_and_deep_research,
     looks_like_research_plan, start_deep_research, wait_for_research_complete,

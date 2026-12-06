@@ -16,6 +16,7 @@ from pathlib import Path
 from playwright.sync_api import sync_playwright
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "shared" / "scripts"))
 from gemini_ui import UsageLimitError
 from deep_research import connect, run_topic, CDP_URL
 from topic_map import ROOT, report_path, TOPIC_MAP
