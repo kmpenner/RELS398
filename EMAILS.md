@@ -530,3 +530,73 @@ Bodies are verbatim, with quoted reply chains and signatures stripped. Newest at
 > Virtually if that’s okay with you!
 
 [Open in Outlook](https://outlook.office365.com/owa/?ItemID=AAMkADdiZGEzYmI0LWUyM2QtNDgxYy1iMTYwLTkwODA5NWVkNTRjYQBGAAAAAADhxafQVL5MQ5MO8dyaq6UoBwAWkSdtGsGaTJJAwiiok06NAAP2XKE%2BAAAWkSdtGsGaTJJAwiiok06NAAmG6UgmAAA%3D&exvsurl=1&viewmodel=ReadMessageItem)
+
+## 2026-12
+
+### 2026-12-21 · Digital Methods: finishing up
+**Sent:** Ken Penner → Ace Long (x2023crn)
+
+> Hi Ace,
+> You're nearly done. The only thing missing on your side is the Lesson 13.1 interactive quiz. Would you like to finish that before I record the grades tomorrow?
+> All your assignments are in, Modules 8 to 13 included, with your repo and the v1.0.0 release. I'll mark those and you'll see the grades in Moodle.
+> Thanks for sticking with the project all term!
+> Ken
+
+[Open in Outlook](https://outlook.office365.com/owa/?ItemID=AAMkADdiZGEzYmI0LWUyM2QtNDgxYy1iMTYwLTkwODA5NWVkNTRjYQBGAAAAAADhxafQVL5MQ5MO8dyaq6UoBwDR2khMpdfVSZq2u7S8pCkXAAAJUez7AAAWkSdtGsGaTJJAwiiok06NAAm7Pc9DAAA%3D&exvsurl=1&viewmodel=ReadMessageItem)
+
+### 2026-12-21 · Re: Digital Methods: finishing up
+**From:** Ace Long (x2023crn) <x2023crn@stfx.ca> → Ken Penner
+
+> Hi, 
+> I would love to complete it, but quiz 13.1 is the one that will not let me finish. It's frozen on one screen and won’t let me submit any answers.
+>
+> Ace Long 
+> 20234212
+> 4th year, Anthropology Undergrad
+
+[Open in Outlook](https://outlook.office365.com/owa/?ItemID=AAMkADdiZGEzYmI0LWUyM2QtNDgxYy1iMTYwLTkwODA5NWVkNTRjYQBGAAAAAADhxafQVL5MQ5MO8dyaq6UoBwAWkSdtGsGaTJJAwiiok06NAAP2XKE%2BAAAWkSdtGsGaTJJAwiiok06NAAm7PhyWAAA%3D&exvsurl=1&viewmodel=ReadMessageItem)
+
+### 2026-12-21 · RE: Digital Methods: finishing up
+**Sent:** Ken Penner → Ace Long (x2023crn)
+
+> Hi Ace,
+> Right! I had forgotten about that issue. Thanks for the reminder. The problem was mine: question 24 in that quiz had a formatting fault that hid the buttons, so nobody could get past it. I have fixed it.
+> I closed your first attempt, which recorded your 23 correct answers, and opened a second attempt that starts from those answers. Your best attempt counts. Open the Lesson 13.1 quiz and click Continue your attempt; click Next page through the first 23 questions (they are already answered) and finish questions 24 to 30.
+> If anything still sticks, let me know.
+> I hope this helps,
+> Ken
+
+[Open in Outlook](https://outlook.office365.com/owa/?ItemID=AAMkADdiZGEzYmI0LWUyM2QtNDgxYy1iMTYwLTkwODA5NWVkNTRjYQBGAAAAAADhxafQVL5MQ5MO8dyaq6UoBwDR2khMpdfVSZq2u7S8pCkXAAAJUez7AAAWkSdtGsGaTJJAwiiok06NAAm7Pc9GAAA%3D&exvsurl=1&viewmodel=ReadMessageItem)
+
+### 2026-12-21 · Re: Digital Methods: finishing up
+**From:** Ace Long (x2023crn) <x2023crn@stfx.ca> → Ken Penner · 📎
+
+> Hi, 
+> Unfortunately it’s still not working for me. 
+> I've attached a screenshot of what I'm looking at 
+>
+> Ace long
+> 202304212
+> 3rd year, Anthropology undergrad
+
+[Open in Outlook](https://outlook.office365.com/owa/?ItemID=AAMkADdiZGEzYmI0LWUyM2QtNDgxYy1iMTYwLTkwODA5NWVkNTRjYQBGAAAAAADhxafQVL5MQ5MO8dyaq6UoBwAWkSdtGsGaTJJAwiiok06NAAP2XKE%2BAAAWkSdtGsGaTJJAwiiok06NAAm7PhyVAAA%3D&exvsurl=1&viewmodel=ReadMessageItem)
+
+### 2026-12-21 · RE: Digital Methods: finishing up
+**Sent:** Ken Penner → Ace Long (x2023crn)
+
+> Hi Ace,
+> Thanks for the screenshot. Try again now.
+> Ken
+
+[Open in Outlook](https://outlook.office365.com/owa/?ItemID=AAMkADdiZGEzYmI0LWUyM2QtNDgxYy1iMTYwLTkwODA5NWVkNTRjYQBGAAAAAADhxafQVL5MQ5MO8dyaq6UoBwDR2khMpdfVSZq2u7S8pCkXAAAJUez7AAAWkSdtGsGaTJJAwiiok06NAAm7Pc9HAAA%3D&exvsurl=1&viewmodel=ReadMessageItem)
+
+### 2026-12-21 · Re: Digital Methods: finishing up
+**From:** Ace Long (x2023crn) <x2023crn@stfx.ca> → Ken Penner
+
+> It worked! Thank you!
+>
+> Ace long
+> 202304212
+> 3rd year, Anthropology undergrad
+
+[Open in Outlook](https://outlook.office365.com/owa/?ItemID=AAMkADdiZGEzYmI0LWUyM2QtNDgxYy1iMTYwLTkwODA5NWVkNTRjYQBGAAAAAADhxafQVL5MQ5MO8dyaq6UoBwAWkSdtGsGaTJJAwiiok06NAAP2XKE%2BAAAWkSdtGsGaTJJAwiiok06NAAm7PhyUAAA%3D&exvsurl=1&viewmodel=ReadMessageItem)
